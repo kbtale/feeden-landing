@@ -54,63 +54,100 @@ function gauss3(
   return Math.exp(-(ex * ex + ey * ey + ez * ez));
 }
 
+function softMin(a: number, b: number, k: number): number {
+  const h = Math.max(k - Math.abs(a - b), 0) / k;
+  return Math.min(a, b) - h * h * k * 0.25;
+}
+
 function sculptFeedenHeadPoint(nx: number, ny: number, nz: number): [number, number, number] {
-  const lowerTaper = smoothstep(-0.08, -0.92, ny) * 0.14;
-  let x = nx * (0.81 - lowerTaper);
-  let y = ny * 1.04;
-  let z = nz * 0.89;
+  const absX = Math.abs(nx);
+  const signX = nx < 0 ? -1 : 1;
+  const frontMask = smoothstep(-0.15, 0.45, nz);
+  const backMask = smoothstep(0.1, -0.55, nz);
 
-  const templeFlatten =
-    gauss3(Math.abs(nx) - 0.85, ny - 0.16, nz - 0.28, 0.24, 0.36, 0.42);
-  x -= Math.sign(nx) * templeFlatten * 0.05;
+  let y = ny * 0.98;
+  let x = nx * 0.8;
+  let z = nz * (0.9 + backMask * 0.08);
 
-  const cheekbone =
-    gauss3(Math.abs(nx) - 0.56, ny + 0.04, nz - 0.62, 0.28, 0.22, 0.36);
-  x += Math.sign(nx) * cheekbone * 0.032;
-  z += cheekbone * 0.032;
+  const sidePlaneLimit =
+    0.74 -
+    smoothstep(0.08, -0.52, ny) * 0.11 -
+    smoothstep(-0.48, -0.94, ny) * 0.24;
+  const sideRegion = smoothstep(0.32, 0.78, absX) * (1 - smoothstep(0.62, 0.94, ny));
+  const clampedAbsX = softMin(Math.abs(x), sidePlaneLimit, 0.11);
+  x = signX * (Math.abs(x) * (1 - sideRegion) + clampedAbsX * sideRegion);
 
-  const jawDefine =
-    gauss3(Math.abs(nx) - 0.46, ny + 0.46, nz - 0.34, 0.26, 0.22, 0.38);
-  x += Math.sign(nx) * jawDefine * 0.022;
+  const foreheadFlatten =
+    smoothstep(0.28, 0.72, ny) * smoothstep(0.35, 0.85, nz) * (1 - smoothstep(0.45, 0.85, absX));
+  z -= foreheadFlatten * 0.05;
 
-  const chinShape = gauss3(nx, ny + 0.76, nz - 0.54, 0.22, 0.22, 0.32);
-  z += chinShape * 0.105;
-  y -= chinShape * 0.085;
+  const browRidgeY = 0.25 + 0.04 * Math.min(1, absX * 2.0);
+  const browShelf = gauss3(nx, ny - browRidgeY, nz - 0.86, 0.45, 0.085, 0.26);
+  z += browShelf * 0.082;
 
-  const browTargetY = 0.23 + 0.06 * Math.min(1, Math.abs(nx) * 2.1);
-  const browRidge = gauss3(nx, ny - browTargetY, nz - 0.86, 0.46, 0.095, 0.26);
-  z += browRidge * 0.075;
-
-  const glabellaDip = gauss3(nx, ny - 0.2, nz - 0.92, 0.075, 0.075, 0.18);
-  z -= glabellaDip * 0.03;
+  const glabellaDip = gauss3(nx, ny - 0.22, nz - 0.92, 0.065, 0.065, 0.16);
+  z -= glabellaDip * 0.025;
 
   const eyeSocket =
-    gauss3(nx - 0.3, ny - 0.11, nz - 0.88, 0.185, 0.13, 0.24) +
-    gauss3(nx + 0.3, ny - 0.11, nz - 0.88, 0.185, 0.13, 0.24);
-  z -= eyeSocket * 0.092;
+    gauss3(nx - 0.28, ny - 0.11, nz - 0.87, 0.17, 0.11, 0.25) +
+    gauss3(nx + 0.28, ny - 0.11, nz - 0.87, 0.17, 0.11, 0.25);
+  z -= eyeSocket * 0.095;
 
-  const noseBridge = gauss3(nx, ny - 0.01, nz - 0.96, 0.095, 0.21, 0.24);
-  const noseTip = gauss3(nx, ny + 0.13, nz - 0.96, 0.095, 0.088, 0.22);
-  const nostrils =
-    gauss3(nx - 0.1, ny + 0.16, nz - 0.92, 0.065, 0.052, 0.18) +
-    gauss3(nx + 0.1, ny + 0.16, nz - 0.92, 0.065, 0.052, 0.18);
-  z += noseBridge * 0.085 + noseTip * 0.15 + nostrils * 0.048;
-  y -= noseTip * 0.015;
+  const zygomatic = gauss3(absX - 0.56, ny + 0.02, nz - 0.62, 0.25, 0.17, 0.34);
+  x += signX * zygomatic * 0.042;
+  z += zygomatic * 0.036;
 
-  const upperLip = gauss3(nx, ny + 0.35, nz - 0.88, 0.175, 0.05, 0.18);
-  const mouthLineY = -0.4 - 0.014 * Math.min(1, (nx / 0.21) * (nx / 0.21));
-  const mouthCrease = gauss3(nx, ny - mouthLineY, nz - 0.88, 0.185, 0.025, 0.17);
-  const lowerLip = gauss3(nx, ny + 0.44, nz - 0.86, 0.15, 0.054, 0.18);
-  const chinFold = gauss3(nx, ny + 0.56, nz - 0.82, 0.16, 0.054, 0.18);
-  z += upperLip * 0.052 - mouthCrease * 0.034 + lowerLip * 0.058 - chinFold * 0.036;
+  const buccalSubtle = gauss3(absX - 0.48, ny + 0.25, nz - 0.52, 0.24, 0.2, 0.34);
+  x -= signX * buccalSubtle * 0.018;
+  z -= buccalSubtle * 0.014;
+
+  const gonialCorner = gauss3(absX - 0.56, ny + 0.43, nz + 0.02, 0.22, 0.18, 0.3);
+  x += signX * gonialCorner * 0.042;
+
+  const jawBody = gauss3(absX - 0.33, ny + 0.6, nz - 0.46, 0.24, 0.15, 0.32) * frontMask;
+  x += signX * jawBody * 0.028;
+  z += jawBody * 0.042;
+
+  const chinCenter = gauss3(nx, ny + 0.72, nz - 0.58, 0.24, 0.16, 0.3);
+  const chinCorners = gauss3(absX - 0.16, ny + 0.71, nz - 0.55, 0.15, 0.14, 0.26);
+  z += chinCenter * 0.11 + chinCorners * 0.038;
+  x += signX * chinCorners * 0.022;
+  y -= chinCenter * 0.035;
+
+  const submentalCutoff = -0.58 - frontMask * 0.24 + absX * 0.28;
+  const underJaw = smoothstep(submentalCutoff + 0.08, submentalCutoff - 0.22, y);
+  y += underJaw * 0.15;
+  z -= underJaw * 0.14 * frontMask;
+  x *= 1 - underJaw * 0.22;
+
+  const noseBridge = gauss3(nx, ny - 0.01, nz - 0.96, 0.072, 0.2, 0.24);
+  const noseTip = gauss3(nx, ny + 0.13, nz - 0.96, 0.078, 0.076, 0.22);
+  const noseWings =
+    gauss3(nx - 0.095, ny + 0.155, nz - 0.92, 0.056, 0.045, 0.16) +
+    gauss3(nx + 0.095, ny + 0.155, nz - 0.92, 0.056, 0.045, 0.16);
+  z += noseBridge * 0.095 + noseTip * 0.16 + noseWings * 0.048;
+  y -= noseTip * 0.014;
+
+  const philtrumDip = gauss3(nx, ny + 0.255, nz - 0.9, 0.04, 0.055, 0.14);
+  const upperLip = gauss3(nx, ny + 0.34, nz - 0.89, 0.175, 0.044, 0.18);
+  const mouthLineY = -0.385 - 0.008 * Math.min(1, (nx / 0.21) * (nx / 0.21));
+  const mouthCrease = gauss3(nx, ny - mouthLineY, nz - 0.89, 0.19, 0.022, 0.16);
+  const lowerLip = gauss3(nx, ny + 0.425, nz - 0.87, 0.155, 0.048, 0.18);
+  const mentolabial = gauss3(nx, ny + 0.545, nz - 0.83, 0.16, 0.052, 0.18);
+  z +=
+    -philtrumDip * 0.016 +
+    upperLip * 0.055 -
+    mouthCrease * 0.036 +
+    lowerLip * 0.062 -
+    mentolabial * 0.042;
 
   return [x, y, z];
 }
 
 function sculptYodaHeadPoint(nx: number, ny: number, nz: number): [number, number, number] {
-  let x = nx * 1.07;
+  let x = nx * 1.06;
   let y = ny * 0.88;
-  let z = nz * 0.97;
+  let z = nz * 0.96;
 
   const browTargetY = 0.22 + 0.08 * Math.min(1, Math.abs(nx) * 1.9);
   const fierceBrow = gauss3(nx, ny - browTargetY, nz - 0.86, 0.52, 0.12, 0.28);
@@ -126,7 +163,7 @@ function sculptYodaHeadPoint(nx: number, ny: number, nz: number): [number, numbe
 }
 
 function createMorphedHeadGeometry(): THREE.BufferGeometry {
-  const geometry = new THREE.SphereGeometry(1, 96, 72, -Math.PI / 2, Math.PI * 2);
+  const geometry = new THREE.SphereGeometry(1, 128, 96, -Math.PI / 2, Math.PI * 2);
   const posAttr = geometry.attributes.position as THREE.BufferAttribute;
   const count = posAttr.count;
   const yodaPositions = new Float32Array(count * 3);
@@ -153,8 +190,8 @@ function createMorphedHeadGeometry(): THREE.BufferGeometry {
 function createBowlFringeHairGeometry(): THREE.BufferGeometry {
   const geometry = new THREE.SphereGeometry(
     1,
-    96,
-    64,
+    112,
+    72,
     -Math.PI / 2,
     Math.PI * 2,
     0,
@@ -168,40 +205,43 @@ function createBowlFringeHairGeometry(): THREE.BufferGeometry {
     const nz = posAttr.getZ(i);
 
     const az = Math.atan2(nx, nz);
-    const frontWeight = smoothstep(0.15, 0.68, nz);
+    const frontWeight = smoothstep(0.14, 0.68, nz);
     const backWeight = smoothstep(-0.08, -0.62, nz);
     const sideWeight = 1 - Math.max(frontWeight, backWeight);
 
-    const fringeNotch =
-      Math.sin(az * 13 + 0.4) * 0.02 + Math.cos(az * 23 - 0.8) * 0.012;
-    const frontEdgeY = 0.275 - nx * 0.055 + fringeNotch;
-    const sideEdgeY = 0.2;
+    const choppyFringe =
+      Math.sin(az * 14 + 0.35) * 0.028 +
+      Math.cos(az * 27 - 0.6) * 0.018 +
+      Math.sin(az * 43) * 0.008;
+    const partNotch = gauss3(nx - 0.24, ny - 0.32, nz - 0.85, 0.11, 0.16, 0.3) * 0.055;
+    const frontEdgeY = 0.295 - nx * 0.055 + choppyFringe + partNotch;
+    const sideEdgeY = 0.175 + Math.sin(az * 18) * 0.012;
     const backEdgeY = -0.34;
     const edgeY =
       frontWeight * frontEdgeY + sideWeight * sideEdgeY + backWeight * backEdgeY;
 
-    const crownBoost = 1.07 + smoothstep(0.15, 0.95, ny) * 0.085;
-    const sideFull = 0.91 + sideWeight * smoothstep(0.1, 0.75, ny) * 0.05;
-    const frontFull = 0.985 + frontWeight * smoothstep(0.15, 0.7, ny) * 0.065;
-    const backFull = 0.995 + backWeight * smoothstep(-0.3, 0.6, ny) * 0.045;
+    const crownBoost = 1.075 + smoothstep(0.15, 0.95, ny) * 0.085;
+    const sideFull = 0.855 + sideWeight * smoothstep(0.15, 0.78, ny) * 0.055;
+    const frontFull = 0.945 + frontWeight * smoothstep(0.18, 0.72, ny) * 0.07;
+    const backFull = 1.035 + backWeight * smoothstep(-0.3, 0.62, ny) * 0.05;
 
     let y = ny * 1.12 + 0.04;
     if (y < edgeY) {
       y = edgeY;
     }
 
-    const nearEdge = smoothstep(0.2, 0, y - edgeY);
-    const strandRipple =
-      (Math.sin(az * 28 + ny * 2.4) * 0.01 + Math.sin(az * 46) * 0.005) *
-      (1 - smoothstep(0.7, 0.98, ny));
+    const nearEdge = smoothstep(0.22, 0, y - edgeY);
+    const strandGroove =
+      (Math.sin(az * 34 + ny * 3.2) * 0.013 + Math.cos(az * 58) * 0.007) *
+      (1 - smoothstep(0.72, 0.98, ny));
 
-    const rx = (sideWeight * sideFull + (1 - sideWeight) * 0.9) * (1 - nearEdge * 0.04);
+    const rx = (sideWeight * sideFull + (1 - sideWeight) * 0.84) * (1 - nearEdge * 0.038);
     const rz =
-      (frontWeight * frontFull + backWeight * backFull + sideWeight * 0.97) *
-      (1 - nearEdge * 0.032);
+      (frontWeight * frontFull + backWeight * backFull + sideWeight * 0.95) *
+      (1 - nearEdge * 0.025);
 
-    const x = nx * rx * (1 + strandRipple);
-    const z = nz * rz * (1 + strandRipple) + frontWeight * nearEdge * 0.028;
+    const x = nx * rx * (1 + strandGroove);
+    const z = nz * rz * (1 + strandGroove) + frontWeight * nearEdge * 0.042;
 
     if (ny > 0.7) {
       y = ny * crownBoost + 0.05;
@@ -214,15 +254,99 @@ function createBowlFringeHairGeometry(): THREE.BufferGeometry {
   return geometry;
 }
 
+function createHairTextures(): {
+  map: THREE.CanvasTexture | null;
+  bumpMap: THREE.CanvasTexture | null;
+} {
+  if (typeof document === "undefined") {
+    return { map: null, bumpMap: null };
+  }
+  const width = 1024;
+  const height = 512;
+
+  const colorCanvas = document.createElement("canvas");
+  colorCanvas.width = width;
+  colorCanvas.height = height;
+  const cctx = colorCanvas.getContext("2d");
+
+  const bumpCanvas = document.createElement("canvas");
+  bumpCanvas.width = width;
+  bumpCanvas.height = height;
+  const bctx = bumpCanvas.getContext("2d");
+
+  if (!cctx || !bctx) {
+    return { map: null, bumpMap: null };
+  }
+
+  cctx.fillStyle = "#0F1217";
+  cctx.fillRect(0, 0, width, height);
+  bctx.fillStyle = "#808080";
+  bctx.fillRect(0, 0, width, height);
+
+  let seed = 4219;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+
+  for (let i = 0; i < 640; i++) {
+    const x = rand() * width;
+    const strandW = 1 + rand() * 3.2;
+    const shade = Math.round(11 + rand() * 24);
+    const blueTint = Math.round(shade + 4 + rand() * 6);
+    cctx.fillStyle = `rgb(${shade}, ${shade + 2}, ${blueTint})`;
+    cctx.fillRect(x, 0, strandW, height);
+
+    const bumpVal = Math.round(70 + rand() * 145);
+    bctx.fillStyle = `rgb(${bumpVal}, ${bumpVal}, ${bumpVal})`;
+    bctx.fillRect(x, 0, strandW, height);
+  }
+
+  const crownSheen = cctx.createLinearGradient(0, height * 0.16, 0, height * 0.36);
+  crownSheen.addColorStop(0, "rgba(255,255,255,0)");
+  crownSheen.addColorStop(0.5, "rgba(180,200,224,0.09)");
+  crownSheen.addColorStop(1, "rgba(255,255,255,0)");
+  cctx.fillStyle = crownSheen;
+  cctx.fillRect(0, height * 0.16, width, height * 0.2);
+
+  const map = new THREE.CanvasTexture(colorCanvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.needsUpdate = true;
+
+  const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+  bumpMap.needsUpdate = true;
+
+  return { map, bumpMap };
+}
+
+function createSculptedBrowGeometry(): THREE.ExtrudeGeometry {
+  const shape = new THREE.Shape();
+  shape.moveTo(-0.155, -0.022);
+  shape.quadraticCurveTo(-0.02, 0.032, 0.155, -0.008);
+  shape.quadraticCurveTo(0.02, -0.026, -0.155, -0.048);
+  shape.closePath();
+
+  const geometry = new THREE.ExtrudeGeometry(shape, {
+    depth: 0.032,
+    bevelEnabled: true,
+    bevelSegments: 3,
+    steps: 1,
+    bevelSize: 0.01,
+    bevelThickness: 0.01,
+  });
+  geometry.center();
+  return geometry;
+}
+
 function createSculptedTorsoGeometry(): THREE.BufferGeometry {
   const geometry = new THREE.SphereGeometry(
     1,
-    72,
-    48,
+    88,
+    56,
     -Math.PI / 2,
     Math.PI * 2,
-    Math.PI * 0.14,
-    Math.PI * 0.78,
+    Math.PI * 0.13,
+    Math.PI * 0.79,
   );
   const posAttr = geometry.attributes.position as THREE.BufferAttribute;
 
@@ -231,17 +355,21 @@ function createSculptedTorsoGeometry(): THREE.BufferGeometry {
     const ny = posAttr.getY(i);
     const nz = posAttr.getZ(i);
 
-    const neckTaper = smoothstep(0.54, 0.92, ny);
-    const shoulderBand = gauss3(Math.abs(nx) - 0.88, ny - 0.24, nz, 0.34, 0.36, 0.56);
-    const chestFull = gauss3(nx, ny - 0.08, nz - 0.75, 0.62, 0.42, 0.42);
-    const sleeveDrop = smoothstep(0.35, -0.5, ny) * smoothstep(0.68, 0.98, Math.abs(nx));
+    const neckTaper = smoothstep(0.54, 0.93, ny);
+    const traps = gauss3(Math.abs(nx) - 0.34, ny - 0.62, nz + 0.1, 0.28, 0.24, 0.36);
+    const deltoid = gauss3(Math.abs(nx) - 0.9, ny - 0.26, nz, 0.3, 0.32, 0.48);
+    const pecs =
+      gauss3(Math.abs(nx) - 0.34, ny - 0.08, nz - 0.78, 0.34, 0.28, 0.36);
+    const sternum = gauss3(nx, ny - 0.05, nz - 0.85, 0.1, 0.34, 0.24);
+    const waistTaper = smoothstep(0.05, -0.68, ny) * 0.18;
+    const clothFold = Math.sin(nx * 14 + ny * 9) * 0.012 * smoothstep(0.45, -0.45, ny);
 
-    const rx = 1.44 * (1 - neckTaper * 0.7) + shoulderBand * 0.11 - sleeveDrop * 0.14;
-    const ry = 0.86;
-    const rz = 0.64 * (1 - neckTaper * 0.4) + chestFull * 0.11;
+    const rx = (1.42 - waistTaper) * (1 - neckTaper * 0.72) + deltoid * 0.14;
+    const ry = 0.88;
+    const rz = 0.62 * (1 - neckTaper * 0.42) + pecs * 0.12 - sternum * 0.032 + clothFold;
 
     const x = nx * rx;
-    let y = ny * ry - 1.18;
+    let y = ny * ry - 1.18 + traps * 0.09;
     const z = nz * rz - 0.08;
 
     if (ny < -0.58) {
@@ -270,83 +398,90 @@ function createFeedenFaceTexture(): THREE.CanvasTexture | null {
   }
 
   const baseGrad = ctx.createLinearGradient(0, 0, 0, height);
-  baseGrad.addColorStop(0, "#BE896E");
-  baseGrad.addColorStop(0.45, "#CB967A");
-  baseGrad.addColorStop(0.76, "#C28B6F");
-  baseGrad.addColorStop(1, "#A67158");
+  baseGrad.addColorStop(0, "#BC886C");
+  baseGrad.addColorStop(0.44, "#CC977B");
+  baseGrad.addColorStop(0.75, "#C1896D");
+  baseGrad.addColorStop(1, "#9B664E");
   ctx.fillStyle = baseGrad;
   ctx.fillRect(0, 0, width, height);
 
-  const napeFade = ctx.createLinearGradient(0, height * 0.28, 0, height * 0.66);
-  napeFade.addColorStop(0, "rgba(18, 20, 24, 0.58)");
-  napeFade.addColorStop(0.65, "rgba(28, 26, 26, 0.25)");
-  napeFade.addColorStop(1, "rgba(28, 26, 26, 0)");
+  const napeFade = ctx.createLinearGradient(0, height * 0.26, 0, height * 0.66);
+  napeFade.addColorStop(0, "rgba(16, 18, 22, 0.66)");
+  napeFade.addColorStop(0.6, "rgba(24, 24, 26, 0.28)");
+  napeFade.addColorStop(1, "rgba(24, 24, 26, 0)");
   ctx.fillStyle = napeFade;
-  ctx.fillRect(0, height * 0.28, width * 0.28, height * 0.38);
-  ctx.fillRect(width * 0.72, height * 0.28, width * 0.28, height * 0.38);
+  ctx.fillRect(0, height * 0.26, width * 0.29, height * 0.4);
+  ctx.fillRect(width * 0.71, height * 0.26, width * 0.29, height * 0.4);
 
   const cx = width * 0.5;
-  const foreheadShadow = ctx.createLinearGradient(0, height * 0.24, 0, height * 0.4);
-  foreheadShadow.addColorStop(0, "rgba(38, 24, 18, 0.42)");
-  foreheadShadow.addColorStop(1, "rgba(38, 24, 18, 0)");
+  const foreheadShadow = ctx.createLinearGradient(0, height * 0.23, 0, height * 0.4);
+  foreheadShadow.addColorStop(0, "rgba(34, 20, 14, 0.48)");
+  foreheadShadow.addColorStop(1, "rgba(34, 20, 14, 0)");
   ctx.fillStyle = foreheadShadow;
-  ctx.fillRect(cx - 170, height * 0.24, 340, height * 0.16);
+  ctx.fillRect(cx - 170, height * 0.23, 340, height * 0.17);
 
   for (const dir of [-1, 1]) {
     const ex = cx + dir * 48;
     const ey = height * 0.46;
-    const socket = ctx.createRadialGradient(ex, ey, 6, ex, ey, 40);
-    socket.addColorStop(0, "rgba(74, 42, 32, 0.32)");
-    socket.addColorStop(1, "rgba(74, 42, 32, 0)");
+    const socket = ctx.createRadialGradient(ex, ey, 5, ex, ey, 36);
+    socket.addColorStop(0, "rgba(68, 36, 26, 0.28)");
+    socket.addColorStop(1, "rgba(68, 36, 26, 0)");
     ctx.fillStyle = socket;
     ctx.beginPath();
-    ctx.ellipse(ex, ey, 38, 23, 0, 0, Math.PI * 2);
+    ctx.ellipse(ex, ey, 36, 20, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    const jawShadowX = cx + dir * 92;
-    const jawShadowY = height * 0.62;
-    const jawShade = ctx.createRadialGradient(jawShadowX, jawShadowY, 4, jawShadowX, jawShadowY, 48);
-    jawShade.addColorStop(0, "rgba(122, 74, 56, 0.18)");
-    jawShade.addColorStop(1, "rgba(122, 74, 56, 0)");
-    ctx.fillStyle = jawShade;
+    const cheekHighX = cx + dir * 72;
+    const cheekHighY = height * 0.525;
+    const cheekLight = ctx.createRadialGradient(cheekHighX, cheekHighY, 2, cheekHighX, cheekHighY, 34);
+    cheekLight.addColorStop(0, "rgba(232, 188, 165, 0.14)");
+    cheekLight.addColorStop(1, "rgba(232, 188, 165, 0)");
+    ctx.fillStyle = cheekLight;
     ctx.beginPath();
-    ctx.arc(jawShadowX, jawShadowY, 48, 0, Math.PI * 2);
+    ctx.ellipse(cheekHighX, cheekHighY, 34, 16, dir * -0.22, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  const noseShadow = ctx.createRadialGradient(cx, height * 0.565, 4, cx, height * 0.565, 26);
-  noseShadow.addColorStop(0, "rgba(96, 56, 44, 0.32)");
-  noseShadow.addColorStop(1, "rgba(96, 56, 44, 0)");
+  const jawContour = ctx.createLinearGradient(0, height * 0.76, 0, height * 0.92);
+  jawContour.addColorStop(0, "rgba(76, 44, 34, 0)");
+  jawContour.addColorStop(0.65, "rgba(64, 36, 28, 0.24)");
+  jawContour.addColorStop(1, "rgba(52, 28, 22, 0.36)");
+  ctx.fillStyle = jawContour;
+  ctx.fillRect(cx - 210, height * 0.76, 420, height * 0.16);
+
+  const noseShadow = ctx.createRadialGradient(cx, height * 0.562, 3, cx, height * 0.562, 24);
+  noseShadow.addColorStop(0, "rgba(92, 52, 40, 0.34)");
+  noseShadow.addColorStop(1, "rgba(92, 52, 40, 0)");
   ctx.fillStyle = noseShadow;
   ctx.beginPath();
-  ctx.ellipse(cx, height * 0.565, 23, 12, 0, 0, Math.PI * 2);
+  ctx.ellipse(cx, height * 0.562, 22, 11, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.fillStyle = "rgba(76, 44, 34, 0.4)";
+  ctx.fillStyle = "rgba(72, 40, 30, 0.38)";
   ctx.beginPath();
-  ctx.ellipse(cx - 9, height * 0.564, 4.6, 2.4, 0.15, 0, Math.PI * 2);
-  ctx.ellipse(cx + 9, height * 0.564, 4.6, 2.4, -0.15, 0, Math.PI * 2);
+  ctx.ellipse(cx - 8.5, height * 0.562, 4.2, 2.2, 0.14, 0, Math.PI * 2);
+  ctx.ellipse(cx + 8.5, height * 0.562, 4.2, 2.2, -0.14, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.fillStyle = "rgba(154, 96, 84, 0.54)";
+  ctx.fillStyle = "rgba(150, 92, 80, 0.52)";
   ctx.beginPath();
-  ctx.ellipse(cx, height * 0.632, 32, 8, 0, 0, Math.PI * 2);
+  ctx.ellipse(cx, height * 0.631, 31, 7.6, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.strokeStyle = "rgba(88, 48, 40, 0.78)";
-  ctx.lineWidth = 2.6;
+  ctx.strokeStyle = "rgba(82, 44, 36, 0.8)";
+  ctx.lineWidth = 2.4;
   ctx.lineCap = "round";
   ctx.beginPath();
-  ctx.moveTo(cx - 31, height * 0.634);
-  ctx.quadraticCurveTo(cx, height * 0.629, cx + 31, height * 0.634);
+  ctx.moveTo(cx - 30, height * 0.633);
+  ctx.quadraticCurveTo(cx, height * 0.629, cx + 30, height * 0.633);
   ctx.stroke();
 
-  const lowerLipHighlight = ctx.createRadialGradient(cx, height * 0.642, 1, cx, height * 0.642, 16);
-  lowerLipHighlight.addColorStop(0, "rgba(222, 174, 156, 0.25)");
-  lowerLipHighlight.addColorStop(1, "rgba(222, 174, 156, 0)");
+  const lowerLipHighlight = ctx.createRadialGradient(cx, height * 0.641, 1, cx, height * 0.641, 16);
+  lowerLipHighlight.addColorStop(0, "rgba(226, 178, 160, 0.28)");
+  lowerLipHighlight.addColorStop(1, "rgba(226, 178, 160, 0)");
   ctx.fillStyle = lowerLipHighlight;
   ctx.beginPath();
-  ctx.ellipse(cx, height * 0.642, 16, 4.6, 0, 0, Math.PI * 2);
+  ctx.ellipse(cx, height * 0.641, 16, 4.4, 0, 0, Math.PI * 2);
   ctx.fill();
 
   const texture = new THREE.CanvasTexture(canvas);
@@ -367,35 +502,35 @@ function createEyeTexture(): THREE.CanvasTexture | null {
     return null;
   }
 
-  ctx.fillStyle = "#F2ECE6";
+  ctx.fillStyle = "#F0EAE4";
   ctx.fillRect(0, 0, 256, 128);
 
   const cx = 128;
   const cy = 64;
 
-  const irisGrad = ctx.createRadialGradient(cx, cy, 4, cx, cy, 27);
-  irisGrad.addColorStop(0, "#1A100A");
-  irisGrad.addColorStop(0.58, "#3B2216");
-  irisGrad.addColorStop(0.92, "#1A100A");
-  irisGrad.addColorStop(1, "#120B07");
+  const irisGrad = ctx.createRadialGradient(cx, cy, 4, cx, cy, 26);
+  irisGrad.addColorStop(0, "#190F09");
+  irisGrad.addColorStop(0.56, "#3D2316");
+  irisGrad.addColorStop(0.9, "#1A100A");
+  irisGrad.addColorStop(1, "#100906");
   ctx.fillStyle = irisGrad;
   ctx.beginPath();
-  ctx.arc(cx, cy, 27, 0, Math.PI * 2);
+  ctx.arc(cx, cy, 26, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.fillStyle = "#060505";
+  ctx.fillStyle = "#050404";
   ctx.beginPath();
-  ctx.arc(cx, cy, 13, 0, Math.PI * 2);
+  ctx.arc(cx, cy, 12.5, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.fillStyle = "#FFFFFF";
   ctx.beginPath();
-  ctx.arc(cx + 8, cy - 8, 5.2, 0, Math.PI * 2);
+  ctx.arc(cx + 7.5, cy - 7.5, 4.8, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.fillStyle = "rgba(255, 255, 255, 0.6)";
+  ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
   ctx.beginPath();
-  ctx.arc(cx - 6, cy + 6, 2.4, 0, Math.PI * 2);
+  ctx.arc(cx - 5.5, cy + 5.5, 2.2, 0, Math.PI * 2);
   ctx.fill();
 
   const texture = new THREE.CanvasTexture(canvas);
@@ -404,9 +539,12 @@ function createEyeTexture(): THREE.CanvasTexture | null {
   return texture;
 }
 
-function createNavyTeeTexture(): THREE.CanvasTexture | null {
+function createNavyTeeTextures(): {
+  map: THREE.CanvasTexture | null;
+  bumpMap: THREE.CanvasTexture | null;
+} {
   if (typeof document === "undefined") {
-    return null;
+    return { map: null, bumpMap: null };
   }
   const width = 1024;
   const height = 512;
@@ -414,54 +552,83 @@ function createNavyTeeTexture(): THREE.CanvasTexture | null {
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext("2d");
-  if (!ctx) {
-    return null;
+
+  const bumpCanvas = document.createElement("canvas");
+  bumpCanvas.width = width;
+  bumpCanvas.height = height;
+  const bctx = bumpCanvas.getContext("2d");
+
+  if (!ctx || !bctx) {
+    return { map: null, bumpMap: null };
   }
 
   const grad = ctx.createLinearGradient(0, 0, 0, height);
-  grad.addColorStop(0, "#162A4C");
-  grad.addColorStop(0.5, "#132341");
-  grad.addColorStop(1, "#0E1B33");
+  grad.addColorStop(0, "#172C50");
+  grad.addColorStop(0.5, "#132443");
+  grad.addColorStop(1, "#0D1A32");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, width, height);
 
-  ctx.fillStyle = "rgba(255, 255, 255, 0.022)";
-  for (let y = 0; y < height; y += 5) {
+  bctx.fillStyle = "#808080";
+  bctx.fillRect(0, 0, width, height);
+
+  ctx.fillStyle = "rgba(255, 255, 255, 0.025)";
+  bctx.fillStyle = "rgba(210, 210, 210, 0.18)";
+  for (let y = 0; y < height; y += 4) {
     ctx.fillRect(0, y, width, 1);
+    bctx.fillRect(0, y, width, 1);
+  }
+  bctx.fillStyle = "rgba(60, 60, 60, 0.16)";
+  for (let x = 0; x < width; x += 4) {
+    bctx.fillRect(x, 0, 1, height);
   }
 
-  ctx.fillStyle = "#0E1A30";
-  ctx.fillRect(0, 0, width, 34);
+  ctx.fillStyle = "#0E1B32";
+  ctx.fillRect(0, 0, width, 38);
+  ctx.strokeStyle = "rgba(255,255,255,0.08)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, 38);
+  ctx.lineTo(width, 38);
+  ctx.stroke();
 
   const cx = width * 0.5;
-  const boxW = 244;
-  const boxH = 108;
+  const boxW = 248;
+  const boxH = 110;
   const boxX = cx - boxW / 2;
-  const boxY = 178;
+  const boxY = 176;
 
-  ctx.fillStyle = "#101E38";
-  ctx.fillRect(boxX - 3, boxY - 3, boxW + 6, boxH + 6);
+  ctx.fillStyle = "#0F1D37";
+  ctx.fillRect(boxX - 4, boxY - 4, boxW + 8, boxH + 8);
 
-  const barCount = 58;
+  const barCount = 62;
   const barStep = boxW / barCount;
   for (let i = 0; i < barCount; i++) {
     const x = boxX + i * barStep;
     const isLight = i % 2 === 0;
-    ctx.fillStyle = isLight ? "#CBD6E4" : "#1F3356";
-    ctx.fillRect(x, boxY, Math.max(1.5, barStep * 0.58), 48);
-    ctx.fillRect(x + barStep * 0.14, boxY + 55, Math.max(1.5, barStep * 0.58), 51);
+    ctx.fillStyle = isLight ? "#D2DCE8" : "#1E3255";
+    ctx.fillRect(x, boxY, Math.max(1.4, barStep * 0.56), 49);
+    ctx.fillRect(x + barStep * 0.14, boxY + 56, Math.max(1.4, barStep * 0.56), 52);
+
+    bctx.fillStyle = isLight ? "#A6A6A6" : "#707070";
+    bctx.fillRect(x, boxY, Math.max(1.4, barStep * 0.56), 49);
+    bctx.fillRect(x + barStep * 0.14, boxY + 56, Math.max(1.4, barStep * 0.56), 52);
   }
 
-  ctx.fillStyle = "#142544";
-  ctx.fillRect(boxX, boxY + 48, boxW, 7);
+  ctx.fillStyle = "#142646";
+  ctx.fillRect(boxX, boxY + 49, boxW, 7);
 
-  ctx.fillStyle = "#C6D2E0";
+  ctx.fillStyle = "#CAD6E4";
   ctx.fillRect(boxX + boxW - 28, boxY + boxH + 9, 26, 5);
 
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.needsUpdate = true;
-  return texture;
+  const map = new THREE.CanvasTexture(canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.needsUpdate = true;
+
+  const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+  bumpMap.needsUpdate = true;
+
+  return { map, bumpMap };
 }
 
 function createMicMeshTexture(): THREE.CanvasTexture | null {
@@ -478,11 +645,11 @@ function createMicMeshTexture(): THREE.CanvasTexture | null {
     return null;
   }
 
-  ctx.fillStyle = "#0C1520";
+  ctx.fillStyle = "#0B131E";
   ctx.fillRect(0, 0, width, height);
 
-  const cols = 20;
-  const rows = 20;
+  const cols = 22;
+  const rows = 22;
   const stepX = width / cols;
   const stepY = height / rows;
 
@@ -492,9 +659,9 @@ function createMicMeshTexture(): THREE.CanvasTexture | null {
       const x = (col * stepX + offset) % width;
       const y = row * stepY + stepY * 0.5;
       const t = row / rows;
-      ctx.fillStyle = t < 0.5 ? "#54F0FF" : "#24B8F0";
+      ctx.fillStyle = t < 0.45 ? "#63F5FF" : "#22B8F2";
       ctx.beginPath();
-      ctx.arc(x, y, 3.2, 0, Math.PI * 2);
+      ctx.arc(x, y, 2.9, 0, Math.PI * 2);
       ctx.fill();
     }
   }
@@ -614,22 +781,26 @@ export function mountFeedenYodaScene(
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
   camera.position.set(0, -0.02, 7.45);
 
-  const ambientLight = new THREE.AmbientLight(0xeef4f8, 1.05);
+  const ambientLight = new THREE.AmbientLight(0xeef4f8, 0.92);
   scene.add(ambientLight);
 
-  const keyLight = new THREE.DirectionalLight(0xfff4ea, 1.95);
-  keyLight.position.set(2.8, 3.8, 5.4);
+  const keyLight = new THREE.DirectionalLight(0xfff2e4, 2.25);
+  keyLight.position.set(3.2, 3.8, 4.9);
   scene.add(keyLight);
 
-  const coolHairRim = new THREE.DirectionalLight(0xb0d0f8, 1.55);
-  coolHairRim.position.set(-3.2, 4.2, -3.4);
+  const coolHairRim = new THREE.DirectionalLight(0xa8ccf8, 1.85);
+  coolHairRim.position.set(-3.4, 4.2, -3.2);
   scene.add(coolHairRim);
+
+  const jawSculptFill = new THREE.DirectionalLight(0xd9e8ff, 0.55);
+  jawSculptFill.position.set(-3.0, -0.6, 2.8);
+  scene.add(jawSculptFill);
 
   const limeRimLight = new THREE.PointLight(0x8bff2a, 1.4, 18);
   limeRimLight.position.set(-2.9, 1.8, -2.2);
   scene.add(limeRimLight);
 
-  const emeraldFill = new THREE.PointLight(0x0d9f67, 1.5, 16);
+  const emeraldFill = new THREE.PointLight(0x0d9f67, 1.4, 16);
   emeraldFill.position.set(3.2, -1.5, 2.4);
   scene.add(emeraldFill);
 
@@ -641,7 +812,7 @@ export function mountFeedenYodaScene(
   scene.add(root);
 
   const headAnchor = new THREE.Group();
-  headAnchor.position.set(0, 0.42, 0);
+  headAnchor.position.set(0, 0.44, 0);
   root.add(headAnchor);
 
   const neutralWhite = new THREE.Color("#FFFFFF");
@@ -656,7 +827,7 @@ export function mountFeedenYodaScene(
   const headMaterial = new THREE.MeshStandardMaterial({
     color: neutralWhite.clone(),
     map: faceTexture ?? undefined,
-    roughness: 0.62,
+    roughness: 0.56,
     metalness: 0.04,
   });
 
@@ -665,10 +836,14 @@ export function mountFeedenYodaScene(
   headAnchor.add(headMesh);
 
   const hairGroup = new THREE.Group();
+  const { map: hairMap, bumpMap: hairBumpMap } = createHairTextures();
   const hairMaterial = new THREE.MeshStandardMaterial({
-    color: 0x111419,
-    roughness: 0.78,
-    metalness: 0.02,
+    color: 0xffffff,
+    map: hairMap ?? undefined,
+    bumpMap: hairBumpMap ?? undefined,
+    bumpScale: 0.028,
+    roughness: 0.52,
+    metalness: 0.08,
     side: THREE.DoubleSide,
     transparent: true,
     opacity: 1,
@@ -682,26 +857,39 @@ export function mountFeedenYodaScene(
   const humanEarsGroup = new THREE.Group();
   const skinSolidMat = new THREE.MeshStandardMaterial({
     color: skinSolidColor.clone(),
-    roughness: 0.64,
+    roughness: 0.6,
     metalness: 0.03,
   });
   const earInnerShadowMat = new THREE.MeshStandardMaterial({
-    color: 0x9b6851,
+    color: 0x98644d,
     roughness: 0.72,
   });
 
   for (const side of [-1, 1]) {
-    const earOuter = new THREE.Mesh(new THREE.SphereGeometry(0.175, 20, 18), skinSolidMat);
-    earOuter.scale.set(0.38, 1.02, 0.7);
-    earOuter.position.set(side * 0.81, -0.01, -0.04);
-    earOuter.rotation.y = side * -0.22;
-    earOuter.rotation.z = side * -0.1;
-    humanEarsGroup.add(earOuter);
+    const earPivot = new THREE.Group();
+    earPivot.position.set(side * 0.725, -0.02, -0.05);
+    earPivot.rotation.y = side * -0.28;
+    earPivot.rotation.z = side * -0.08;
 
-    const earInner = new THREE.Mesh(new THREE.SphereGeometry(0.098, 14, 14), earInnerShadowMat);
-    earInner.scale.set(0.3, 0.8, 0.52);
-    earInner.position.set(side * 0.825, -0.02, -0.01);
-    humanEarsGroup.add(earInner);
+    const earShell = new THREE.Mesh(new THREE.SphereGeometry(0.165, 22, 18), skinSolidMat);
+    earShell.scale.set(0.32, 1.04, 0.68);
+    earPivot.add(earShell);
+
+    const earHelix = new THREE.Mesh(
+      new THREE.TorusGeometry(0.115, 0.028, 12, 24, Math.PI * 1.35),
+      skinSolidMat,
+    );
+    earHelix.rotation.y = Math.PI / 2;
+    earHelix.rotation.x = -0.35;
+    earHelix.position.set(side * 0.022, 0.015, -0.015);
+    earPivot.add(earHelix);
+
+    const earBowl = new THREE.Mesh(new THREE.SphereGeometry(0.088, 14, 14), earInnerShadowMat);
+    earBowl.scale.set(0.24, 0.76, 0.48);
+    earBowl.position.set(side * 0.025, -0.01, 0.01);
+    earPivot.add(earBowl);
+
+    humanEarsGroup.add(earPivot);
   }
   headAnchor.add(humanEarsGroup);
 
@@ -710,40 +898,71 @@ export function mountFeedenYodaScene(
   const eyeBallMat = new THREE.MeshStandardMaterial({
     color: 0xffffff,
     map: eyeTexture ?? undefined,
-    roughness: 0.12,
+    roughness: 0.1,
     metalness: 0.08,
   });
   const eyelidMat = new THREE.MeshStandardMaterial({
-    color: 0xb98267,
-    roughness: 0.64,
+    color: 0xb67f64,
+    roughness: 0.6,
+  });
+  const lashRimMat = new THREE.MeshStandardMaterial({
+    color: 0x161414,
+    roughness: 0.75,
   });
   const browMat = new THREE.MeshStandardMaterial({
-    color: 0x101216,
-    roughness: 0.76,
+    color: 0x111318,
+    roughness: 0.68,
   });
+  const browGeo = createSculptedBrowGeometry();
 
   for (const side of [-1, 1]) {
     const eyeball = new THREE.Mesh(
-      new THREE.SphereGeometry(0.114, 24, 24, -Math.PI / 2, Math.PI * 2),
+      new THREE.SphereGeometry(0.104, 24, 24, -Math.PI / 2, Math.PI * 2),
       eyeBallMat,
     );
-    eyeball.position.set(side * 0.265, 0.115, 0.79);
-    eyeball.rotation.y = -0.05;
+    eyeball.position.set(side * 0.255, 0.105, 0.778);
+    eyeball.rotation.y = -0.04;
     streamerFaceGroup.add(eyeball);
 
     const upperLid = new THREE.Mesh(
-      new THREE.SphereGeometry(0.124, 22, 16, -Math.PI / 2, Math.PI * 2, 0, Math.PI * 0.37),
+      new THREE.SphereGeometry(0.115, 22, 16, -Math.PI / 2, Math.PI * 2, 0, Math.PI * 0.41),
       eyelidMat,
     );
-    upperLid.position.set(side * 0.265, 0.128, 0.79);
+    upperLid.position.set(side * 0.255, 0.116, 0.778);
     upperLid.rotation.x = 0.2;
-    upperLid.rotation.z = side * -0.14;
+    upperLid.rotation.z = side * 0.11;
     streamerFaceGroup.add(upperLid);
 
-    const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.03, 0.25, 6, 12), browMat);
-    brow.position.set(side * 0.27, 0.245, 0.855);
-    brow.rotation.z = Math.PI / 2 + side * -0.19;
+    const lowerLid = new THREE.Mesh(
+      new THREE.SphereGeometry(
+        0.112,
+        20,
+        14,
+        -Math.PI / 2,
+        Math.PI * 2,
+        Math.PI * 0.68,
+        Math.PI * 0.32,
+      ),
+      eyelidMat,
+    );
+    lowerLid.position.set(side * 0.255, 0.1, 0.779);
+    lowerLid.rotation.x = -0.16;
+    streamerFaceGroup.add(lowerLid);
+
+    const lashRim = new THREE.Mesh(
+      new THREE.TorusGeometry(0.098, 0.006, 8, 22, Math.PI * 0.66),
+      lashRimMat,
+    );
+    lashRim.position.set(side * 0.255, 0.098, 0.858);
+    lashRim.rotation.z = Math.PI * 0.17 + side * 0.08;
+    lashRim.rotation.y = side * -0.2;
+    streamerFaceGroup.add(lashRim);
+
+    const brow = new THREE.Mesh(browGeo, browMat);
+    brow.scale.x = side;
+    brow.position.set(side * 0.26, 0.226, 0.858);
     brow.rotation.y = side * -0.24;
+    brow.rotation.z = side * 0.055;
     streamerFaceGroup.add(brow);
   }
   headAnchor.add(streamerFaceGroup);
@@ -805,21 +1024,54 @@ export function mountFeedenYodaScene(
   yodaEarsGroup.add(leftEarPivot, rightEarPivot);
   headAnchor.add(yodaEarsGroup);
 
-  const neckMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.39, 0.56, 32), skinSolidMat);
-  neckMesh.position.set(0, -0.5, -0.07);
-  neckMesh.rotation.x = 0.08;
-  root.add(neckMesh);
+  const neckGroup = new THREE.Group();
+  const neckCore = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.36, 0.62, 32), skinSolidMat);
+  neckCore.position.set(0, -0.49, -0.09);
+  neckCore.rotation.x = 0.09;
+  neckGroup.add(neckCore);
+
+  for (const side of [-1, 1]) {
+    const scm = new THREE.Mesh(new THREE.CapsuleGeometry(0.065, 0.34, 6, 12), skinSolidMat);
+    scm.position.set(side * 0.18, -0.52, 0.06);
+    scm.rotation.z = side * 0.32;
+    scm.rotation.x = 0.2;
+    neckGroup.add(scm);
+  }
+  root.add(neckGroup);
 
   const torsoGeo = createSculptedTorsoGeometry();
-  const shirtTexture = createNavyTeeTexture();
+  const { map: shirtMap, bumpMap: shirtBumpMap } = createNavyTeeTextures();
   const torsoMaterial = new THREE.MeshStandardMaterial({
     color: neutralWhite.clone(),
-    map: shirtTexture ?? undefined,
-    roughness: 0.78,
-    metalness: 0.04,
+    map: shirtMap ?? undefined,
+    bumpMap: shirtBumpMap ?? undefined,
+    bumpScale: 0.014,
+    roughness: 0.8,
+    metalness: 0.03,
   });
   const torsoMesh = new THREE.Mesh(torsoGeo, torsoMaterial);
   root.add(torsoMesh);
+
+  const sleeveGroup = new THREE.Group();
+  const sleeveMat = new THREE.MeshStandardMaterial({
+    color: 0x132443,
+    bumpMap: shirtBumpMap ?? undefined,
+    bumpScale: 0.012,
+    roughness: 0.82,
+    metalness: 0.03,
+  });
+  for (const side of [-1, 1]) {
+    const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.28, 0.52, 24), sleeveMat);
+    sleeve.position.set(side * 1.24, -1.24, -0.08);
+    sleeve.rotation.z = side * 0.24;
+    sleeveGroup.add(sleeve);
+
+    const upperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.21, 0.32, 22), skinSolidMat);
+    upperArm.position.set(side * 1.32, -1.56, -0.08);
+    upperArm.rotation.z = side * 0.14;
+    sleeveGroup.add(upperArm);
+  }
+  root.add(sleeveGroup);
 
   const cloakShellMaterial = new THREE.MeshStandardMaterial({
     color: 0x0d141c,
@@ -833,12 +1085,12 @@ export function mountFeedenYodaScene(
   root.add(cloakShellMesh);
 
   const crewNeckMat = new THREE.MeshStandardMaterial({
-    color: 0x101d35,
-    roughness: 0.78,
+    color: 0x0f1c34,
+    roughness: 0.82,
   });
-  const crewNeckRim = new THREE.Mesh(new THREE.TorusGeometry(0.43, 0.056, 14, 36), crewNeckMat);
+  const crewNeckRim = new THREE.Mesh(new THREE.TorusGeometry(0.41, 0.056, 16, 40), crewNeckMat);
   crewNeckRim.rotation.x = Math.PI * 0.48;
-  crewNeckRim.position.set(0, -0.66, -0.04);
+  crewNeckRim.position.set(0, -0.66, -0.05);
   root.add(crewNeckRim);
 
   const cloakCollarMat = new THREE.MeshStandardMaterial({
@@ -864,13 +1116,18 @@ export function mountFeedenYodaScene(
   root.add(badgeMesh);
 
   const micGroup = new THREE.Group();
-  micGroup.position.set(-1.08, -1.18, 0.92);
+  micGroup.position.set(-1.12, -1.18, 0.94);
   micGroup.rotation.set(0.08, 0.25, -0.14);
 
   const micCapMat = new THREE.MeshStandardMaterial({
-    color: 0x141920,
-    roughness: 0.4,
-    metalness: 0.35,
+    color: 0x131820,
+    roughness: 0.36,
+    metalness: 0.45,
+  });
+  const micChromeMat = new THREE.MeshStandardMaterial({
+    color: 0x5c6b7a,
+    roughness: 0.24,
+    metalness: 0.82,
   });
   const micTexture = createMicMeshTexture();
   const micBodyMat = new THREE.MeshStandardMaterial({
@@ -878,22 +1135,44 @@ export function mountFeedenYodaScene(
     map: micTexture ?? undefined,
     emissive: 0x1cc8eb,
     emissiveMap: micTexture ?? undefined,
-    emissiveIntensity: 0.9,
-    roughness: 0.36,
-    metalness: 0.24,
+    emissiveIntensity: 0.95,
+    roughness: 0.34,
+    metalness: 0.28,
   });
 
-  const micCap = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.25, 0.16, 28), micCapMat);
+  const micCap = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.25, 0.15, 32), micCapMat);
   micCap.position.set(0, 0.36, 0);
   micGroup.add(micCap);
 
-  const micBody = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.22, 0.64, 28), micBodyMat);
+  const micBevelRing = new THREE.Mesh(new THREE.TorusGeometry(0.246, 0.012, 12, 32), micChromeMat);
+  micBevelRing.rotation.x = Math.PI / 2;
+  micBevelRing.position.set(0, 0.285, 0);
+  micGroup.add(micBevelRing);
+
+  const micBody = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.22, 0.62, 32), micBodyMat);
   micBody.position.set(0, -0.02, 0);
   micGroup.add(micBody);
 
-  const micBase = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.2, 0.12, 28), micCapMat);
-  micBase.position.set(0, -0.38, 0);
+  for (let r = 0; r < 4; r++) {
+    const angle = (r * Math.PI) / 2 + Math.PI / 4;
+    const rib = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.62, 8), micCapMat);
+    rib.position.set(Math.cos(angle) * 0.236, -0.02, Math.sin(angle) * 0.236);
+    micGroup.add(rib);
+  }
+
+  const micBase = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.2, 0.12, 32), micCapMat);
+  micBase.position.set(0, -0.37, 0);
   micGroup.add(micBase);
+
+  const shockRing = new THREE.Mesh(new THREE.TorusGeometry(0.29, 0.02, 12, 32), micCapMat);
+  shockRing.rotation.x = Math.PI / 2;
+  shockRing.position.set(0, -0.32, 0);
+  micGroup.add(shockRing);
+
+  const boomArm = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.56, 12), micCapMat);
+  boomArm.position.set(-0.26, -0.58, -0.08);
+  boomArm.rotation.z = -0.68;
+  micGroup.add(boomArm);
   root.add(micGroup);
 
   const haloMaterial = new THREE.MeshStandardMaterial({
@@ -945,7 +1224,7 @@ export function mountFeedenYodaScene(
 
     const idleYaw = prefersReducedMotion ? 0 : Math.sin(timeSec * 0.65) * 0.08 * introEase;
     const idleFloat = prefersReducedMotion ? 0 : Math.sin(timeSec * 1.35) * 0.04 * introEase;
-    const streamerTurnOffset = (1 - state.headMorph) * -0.12;
+    const streamerTurnOffset = (1 - state.headMorph) * -0.14;
 
     root.rotation.y = state.rotationY + streamerTurnOffset + introYaw + idleYaw + pointerX * 0.28;
     root.rotation.x = pointerY * 0.16 + Math.sin(state.progress * Math.PI) * 0.06;
@@ -960,7 +1239,7 @@ export function mountFeedenYodaScene(
     headMaterial.color.copy(workingColor);
     headMaterial.emissive.setHex(0x163c14);
     headMaterial.emissiveIntensity = state.eyeGlow * 0.65;
-    headMaterial.roughness = 0.62 - state.eyeGlow * 0.2;
+    headMaterial.roughness = 0.56 - state.eyeGlow * 0.16;
 
     workingColor.copy(skinSolidColor).lerp(yodaObsidianColor, state.eyeGlow);
     skinSolidMat.color.copy(workingColor);
@@ -969,6 +1248,10 @@ export function mountFeedenYodaScene(
     cloakShellMaterial.opacity = cloakFade;
     cloakShellMesh.visible = cloakFade > 0.02;
     torsoMesh.visible = cloakFade < 0.98;
+
+    const sleeveScale = Math.max(0.001, 1 - smoothstep(0.25, 0.65, progress));
+    sleeveGroup.visible = sleeveScale > 0.02;
+    sleeveGroup.scale.setScalar(sleeveScale);
 
     const hairVisible = state.hairScale > 0.02;
     hairGroup.visible = hairVisible;
@@ -1015,9 +1298,9 @@ export function mountFeedenYodaScene(
     badgeMesh.visible = state.ringScale > 0.05;
 
     const introLightBoost = 0.6 + introEase * 0.4;
-    keyLight.intensity = 1.95 * introLightBoost;
+    keyLight.intensity = 2.25 * introLightBoost;
     limeRimLight.intensity = (1.4 + (1 - introEase) * 2.8) + state.eyeGlow * 5.2;
-    coolHairRim.intensity = 1.55 - state.eyeGlow * 0.9;
+    coolHairRim.intensity = 1.85 - state.eyeGlow * 0.9;
     yodaFrontFill.intensity = state.eyeGlow * 2.4;
   }
 
@@ -1080,7 +1363,10 @@ export function mountFeedenYodaScene(
       });
       faceTexture?.dispose();
       eyeTexture?.dispose();
-      shirtTexture?.dispose();
+      hairMap?.dispose();
+      hairBumpMap?.dispose();
+      shirtMap?.dispose();
+      shirtBumpMap?.dispose();
       micTexture?.dispose();
       badgeTexture?.dispose();
       renderer.dispose();
