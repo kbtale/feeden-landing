@@ -9,7 +9,46 @@ export function isValidLocale(value: unknown): value is Locale {
   return value === "es" || value === "en";
 }
 
-function readStoredLocale(): Locale {
+export function detectBrowserLocale(
+  languages?: readonly string[] | null,
+  fallbackLanguage?: string | null,
+): Locale {
+  const rawList =
+    languages !== undefined
+      ? languages
+      : typeof navigator !== "undefined"
+        ? navigator.languages
+        : null;
+  const rawFallback =
+    fallbackLanguage !== undefined
+      ? fallbackLanguage
+      : typeof navigator !== "undefined"
+        ? navigator.language
+        : null;
+
+  const candidates: string[] = [];
+  if (Array.isArray(rawList)) {
+    for (const entry of rawList) {
+      if (typeof entry === "string" && entry.trim().length > 0) {
+        candidates.push(entry.trim().toLowerCase());
+      }
+    }
+  }
+  if (typeof rawFallback === "string" && rawFallback.trim().length > 0) {
+    candidates.push(rawFallback.trim().toLowerCase());
+  }
+
+  if (candidates.length === 0) {
+    return "es";
+  }
+
+  const speaksSpanish = candidates.some(
+    (lang) => lang === "es" || lang.startsWith("es-") || lang.startsWith("es_"),
+  );
+  return speaksSpanish ? "es" : "en";
+}
+
+function readInitialLocale(): Locale {
   if (typeof window === "undefined") {
     return "es";
   }
@@ -19,9 +58,9 @@ function readStoredLocale(): Locale {
       return saved;
     }
   } catch {
-    return "es";
+    return detectBrowserLocale();
   }
-  return "es";
+  return detectBrowserLocale();
 }
 
 function writeStoredLocale(locale: Locale): void {
@@ -53,7 +92,7 @@ export class I18nStore {
   t = $derived<Translations>(translations[this.locale]);
 
   constructor(initialLocale?: Locale) {
-    const resolved = initialLocale ?? readStoredLocale();
+    const resolved = initialLocale ?? readInitialLocale();
     this.locale = resolved;
     syncDocumentMetadata(resolved);
   }

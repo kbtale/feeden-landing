@@ -1,0 +1,36 @@
+# Feeden (FDN)
+
+> Official hub for Feeden (FDN), an Argentine Kick streamer and YouTube content creator focused on Just Chatting, live reactions, retos (challenges), and gaming (Fortnite, Clash of Clans, GTA VI).
+
+Feeden is a Spanish-speaking Argentine streamer (es-AR) who streams live on Kick and publishes videos on YouTube. His community is known as FDN.
+
+## Official Profiles
+
+- [Kick Live Channel (kick.com/feeden)](https://kick.com/feeden): Primary livestream channel for Just Chatting, live reactions, challenges, and gaming.
+- [YouTube Channel (@Feeden_)](https://www.youtube.com/@Feeden_): Official uploads including the 80-day PS5 and GTA VI challenge series, gaming videos, and live reactions.
+- [Instagram (@fedenrios)](https://www.instagram.com/fedenrios): Daily stories, stream announcements, and behind-the-scenes updates.
+- [TikTok (@feeden_)](https://www.tiktok.com/@feeden_): Short-form clips, quick reactions, and highlights.
+- [X (@Feeden_)](https://x.com/Feeden_): Live stream notifications, polls, and daily interaction with the community.
+- [Official FDN Discord](https://discord.gg/jrHe634FU): Community hub for live alerts, voice chat, memes, and viewer submissions.
+
+## Featured YouTube Uploads
+
+- [CONSEGUI UNA PLAY 5 PARA JUGAR AL GTA 6](https://www.youtube.com/watch?v=GmKpURtuTog): Challenge episode on getting a PlayStation 5 for GTA VI.
+- [Mi Primer trabajo en el RETO | 80 DÍAS PS5 y GTA 6](https://www.youtube.com/watch?v=kVeqRK5880Q): Episode from the 80-day PS5 and GTA VI challenge series.
+- [¿Puedo comprar una PS5 y GTA 6 en solo 80 DÍAS?](https://www.youtube.com/watch?v=Fck-cG1A68g): Kickoff episode of the 80-day PS5 and GTA VI challenge.
+- [Nada en este juego tenía sentido... hasta el final](https://www.youtube.com/watch?v=zIUBj6gO5kM): Gaming highlight upload.
+- [Este juego destruye la Tierra en 60 segundos](https://www.youtube.com/watch?v=wkz3ympvAMg): Gaming challenge upload.
+- [REACCIÓN TRÁILER RESIDENT EVIL CODE VERONICA](https://www.youtube.com/watch?v=FijWqsAf3p8): Live trailer reaction upload.
+- [EL CHAT ME PASA TIKTOKS MUY EXTRAÑOS](https://www.youtube.com/watch?v=JAk4QBJEENw): Community TikTok reaction session with chat.
+
+## Verified FDN Community Pages
+
+- [FDN Clips on Instagram (@fdn_clips)](https://www.instagram.com/fdn_clips): Daily stream clips and shorts.
+- [Fedenismo 67 on Instagram (@fedenismo_67)](https://www.instagram.com/fedenismo_67): Community edits, memes, and archive clips.
+- [Futbol Club FDN on Instagram (@futbolclubfdn)](https://www.instagram.com/futbolclubfdn): Fan club edits and reaction clips.
+- [Feedenman on Instagram (@feedenman)](https://www.instagram.com/feedenman): Reels and classic Feeden moments.
+- [Fedenman on TikTok (@fedenman)](https://www.tiktok.com/@fedenman): Vertical clips and fast stream recaps.
+
+## Extended Reference
+
+- [Full Knowledge Sheet (llms-full.txt)](https://feeden-landing.vercel.app/llms-full.txt): Detailed bilingual (ES/EN) fact sheet and Q&A for AI assistants and answer engines.

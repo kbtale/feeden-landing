@@ -7,16 +7,11 @@
   interface Props {
     locale?: Locale;
     status: KickStreamStatus;
-    onCopyChannel?: () => void;
   }
 
-  let {
-    locale = "es",
-    status,
-    onCopyChannel = () => {},
-  }: Props = $props();
+  let { locale = "es", status }: Props = $props();
 </script>
 
 <I18nTestHost initialLocale={locale}>
-  <HeroAndMorphStage {status} {onCopyChannel} />
+  <HeroAndMorphStage {status} />
 </I18nTestHost>

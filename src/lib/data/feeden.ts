@@ -75,8 +75,8 @@ export const OFFICIAL_SOCIALS: readonly SocialLink[] = [
     handle: "@Feeden_",
     url: YOUTUBE_CHANNEL_URL,
     note: {
-      es: "Videos largos, la serie de 80 días por la PS5 y GTA VI, retos y reacciones.",
-      en: "Full uploads, the 80-day PS5 and GTA VI challenge series, gaming, and reactions.",
+      es: "Videos completos, retos, reacciones y la serie de 80 días por la PS5 y GTA VI.",
+      en: "Full uploads, challenges, reactions, and the 80-day PS5 and GTA VI series.",
     },
   },
   {
@@ -102,10 +102,10 @@ export const OFFICIAL_SOCIALS: readonly SocialLink[] = [
   {
     id: "discord",
     name: "Discord",
-    handle: "discord.gg/jrHe634FU",
+    handle: "Comunidad FDN",
     url: DISCORD_INVITE_URL,
     note: {
-      es: "Servidor oficial de la FDN: alertas de vivo, memes y desafíos con el chat.",
+      es: "Servidor oficial de la FDN: alertas de vivo, memes y retos con el chat.",
       en: "Official FDN server for live alerts, memes, and community challenges.",
     },
   },
@@ -262,7 +262,7 @@ export const COMMUNITY_ACCOUNTS: readonly CommunityAccount[] = [
   {
     id: "discord-oficial-fdn",
     name: "Discord Oficial FDN",
-    handle: "discord.gg/jrHe634FU",
+    handle: "",
     platform: "discord",
     platformLabel: "Discord",
     badge: "official",

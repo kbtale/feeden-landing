@@ -84,7 +84,7 @@
 
 <div class="fdn-sheet fdn-rails">
   <main id="contenido-principal">
-    <HeroAndMorphStage {status} onCopyChannel={handleCopyChannel} />
+    <HeroAndMorphStage {status} />
     <LiveAndVibeSlab onCopyChannel={handleCopyChannel} />
     <StreamPillars />
     <CommunityHub onCopyTemplate={handleCopyTemplate} />

@@ -14,10 +14,9 @@
 
   interface Props {
     status: KickStreamStatus;
-    onCopyChannel: () => void;
   }
 
-  let { status, onCopyChannel }: Props = $props();
+  let { status }: Props = $props();
   const i18n = getI18n();
 
   const categories: readonly VideoCategory[] = ["all", "challenges", "gaming", "reactions"];
@@ -365,14 +364,15 @@
                     <SocialIcons name="arrow-up-right" size={11} />
                   </a>
                   <div>
-                    <button
-                      type="button"
-                      onclick={onCopyChannel}
-                      class="mt-1 inline-flex cursor-pointer items-center gap-1.5 text-fdn-lime transition-colors duration-150 hover:text-off-white"
+                    <a
+                      href={KICK_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="mt-1 inline-flex items-center gap-1.5 text-fdn-lime no-underline transition-colors duration-150 hover:text-off-white"
                     >
-                      <span>{i18n.t.morphStage.copyLink}</span>
-                      <SocialIcons name="copy" size={12} />
-                    </button>
+                      <span>{i18n.t.morphStage.goToKick}</span>
+                      <SocialIcons name="arrow-up-right" size={12} />
+                    </a>
                   </div>
                 </div>
               </div>
@@ -389,6 +389,9 @@
           callouts={filteredVideos}
           activeCode={hoveredCode}
           showCallouts={true}
+          onSelectCallout={(code) => {
+            hoveredCode = code;
+          }}
         />
       </div>
     </div>

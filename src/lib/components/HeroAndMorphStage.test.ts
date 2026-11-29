@@ -1,12 +1,11 @@
 import { render, screen } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import HeroAndMorphStageHarness from "../../test/HeroAndMorphStageHarness.svelte";
 
 describe("HeroAndMorphStage component", () => {
-  it("switches YouTube tabs, toggles 3D Feeden/FDN mode, and copies channel link", async () => {
+  it("switches YouTube tabs, toggles 3D Feeden/FDN mode, links to Kick, and renders clickable Yoda callouts", async () => {
     const user = userEvent.setup();
-    const onCopyChannel = vi.fn();
 
     render(HeroAndMorphStageHarness, {
       props: {
@@ -20,7 +19,6 @@ describe("HeroAndMorphStage component", () => {
           startedAt: null,
           checkedAt: Date.now(),
         },
-        onCopyChannel,
       },
     });
 
@@ -34,7 +32,12 @@ describe("HeroAndMorphStage component", () => {
     await user.click(fdnModeBtn);
     expect(fdnModeBtn.getAttribute("aria-pressed")).toBe("true");
 
-    await user.click(screen.getByRole("button", { name: /Copiar Kick/i }));
-    expect(onCopyChannel).toHaveBeenCalledTimes(1);
+    const goToKickLink = screen.getByRole("link", { name: /Ir a Kick/i });
+    expect(goToKickLink.getAttribute("href")).toBe("https://kick.com/feeden");
+
+    const calloutLink = screen.getByRole("link", {
+      name: /RETO PS5: CONSEGUI UNA PLAY 5 PARA JUGAR AL GTA 6/i,
+    });
+    expect(calloutLink.getAttribute("href")).toBe("https://www.youtube.com/watch?v=GmKpURtuTog");
   });
 });

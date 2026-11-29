@@ -91,7 +91,7 @@
                         class="fdn-community-row group block px-5 py-8 text-off-white no-underline transition-colors duration-300 stack:px-11 stack:py-10"
                       >
                         <p class="font-mono text-[13px] text-body-ink/80" translate="no">
-                          {account.platformLabel} · {account.handle}
+                          {account.platformLabel}{#if account.handle} · {account.handle}{/if}
                           {#if account.badge === "official"}
                             <span class="text-fdn-lime"> · {i18n.t.community.badgeOfficial}</span>
                           {/if}

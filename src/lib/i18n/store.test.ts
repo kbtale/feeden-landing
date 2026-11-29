@@ -1,6 +1,7 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   createI18nStore,
+  detectBrowserLocale,
   isValidLocale,
   LOCALE_STORAGE_KEY,
 } from "./store.svelte";
@@ -26,17 +27,40 @@ describe("i18n store and bilingual dictionary", () => {
     window.localStorage.clear();
     document.documentElement.lang = "";
     document.title = "";
+    vi.restoreAllMocks();
   });
 
-  it("defaults to Spanish (es) and syncs html lang attribute", () => {
-    const store = createI18nStore();
-    expect(store.locale).toBe("es");
-    expect(store.t.nav.watchKick).toBe("Ver en Kick");
+  it("autodetects ES for any Spanish locale and EN for non-Spanish locales", () => {
+    expect(detectBrowserLocale(["es-AR"], "es-AR")).toBe("es");
+    expect(detectBrowserLocale(["es-ES"], "es-ES")).toBe("es");
+    expect(detectBrowserLocale(["es-419"], "es-419")).toBe("es");
+    expect(detectBrowserLocale(["en-US", "es-MX"], "en-US")).toBe("es");
+    expect(detectBrowserLocale([], "es")).toBe("es");
+
+    expect(detectBrowserLocale(["en-US"], "en-US")).toBe("en");
+    expect(detectBrowserLocale(["pt-BR", "en-US"], "pt-BR")).toBe("en");
+    expect(detectBrowserLocale(["fr-FR"], "fr-FR")).toBe("en");
+    expect(detectBrowserLocale([], "de")).toBe("en");
+    expect(detectBrowserLocale([], "")).toBe("es");
+  });
+
+  it("initializes from browser language when no saved preference exists", () => {
+    vi.spyOn(window.navigator, "languages", "get").mockReturnValue(["es-AR", "en-US"]);
+    const esStore = createI18nStore();
+    expect(esStore.locale).toBe("es");
+    expect(esStore.t.nav.watchKick).toBe("Ver en Kick");
     expect(document.documentElement.lang).toBe("es");
+
+    vi.spyOn(window.navigator, "languages", "get").mockReturnValue(["en-US"]);
+    vi.spyOn(window.navigator, "language", "get").mockReturnValue("en-US");
+    const enStore = createI18nStore();
+    expect(enStore.locale).toBe("en");
+    expect(enStore.t.nav.watchKick).toBe("Watch on Kick");
+    expect(document.documentElement.lang).toBe("en");
   });
 
   it("switches between ES and EN, persists to localStorage, and updates html lang", () => {
-    const store = createI18nStore();
+    const store = createI18nStore("es");
 
     store.setLocale("en");
     expect(store.locale).toBe("en");
@@ -50,7 +74,8 @@ describe("i18n store and bilingual dictionary", () => {
     expect(document.documentElement.lang).toBe("es");
   });
 
-  it("hydrates from localStorage and ignores invalid saved values", () => {
+  it("prioritizes localStorage over browser language and ignores invalid saved values", () => {
+    vi.spyOn(window.navigator, "languages", "get").mockReturnValue(["es-AR"]);
     window.localStorage.setItem(LOCALE_STORAGE_KEY, "en");
     const hydrated = createI18nStore();
     expect(hydrated.locale).toBe("en");
