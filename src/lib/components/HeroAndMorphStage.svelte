@@ -145,11 +145,10 @@
         class="flex flex-col justify-center pt-[calc(var(--nav-height)+44px)] pb-10 stack:min-h-[calc(100svh-var(--nav-height))] stack:pt-[calc(var(--nav-height)+48px)] stack:pb-20"
       >
         {#if status.isLive}
-          <p class="fdn-hero-enter mb-4 inline-flex items-center gap-2 font-mono text-[13px] text-fdn-lime">
-            <span class="inline-block h-2 w-2 rounded-full bg-fdn-lime motion-safe:animate-pulse" aria-hidden="true"></span>
+          <p class="fdn-hero-enter mb-4 inline-flex items-center gap-2 text-[13px] font-semibold tracking-[0.04em] text-fdn-lime uppercase">
             <span>{i18n.t.hero.liveLinePrefix}</span>
             {#if status.viewers > 0}
-              <span class="fdn-tabular text-off-white">
+              <span class="fdn-tabular font-medium tracking-normal text-off-white normal-case">
                 · {formattedViewers} {viewerWord}
               </span>
             {/if}

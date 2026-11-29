@@ -81,12 +81,12 @@ function sculptFeedenHeadPoint(nx: number, ny: number, nz: number): [number, num
     smoothstep(0.28, 0.72, ny) * smoothstep(0.35, 0.85, nz) * (1 - smoothstep(0.45, 0.85, absX));
   z -= foreheadFlatten * 0.05;
 
-  const browRidgeY = 0.25 + 0.04 * Math.min(1, absX * 2.0);
+  const browRidgeY = 0.255 + 0.015 * Math.min(1, absX * 1.8);
   const browShelf = gauss3(nx, ny - browRidgeY, nz - 0.86, 0.45, 0.085, 0.26);
-  z += browShelf * 0.082;
+  z += browShelf * 0.068;
 
   const glabellaDip = gauss3(nx, ny - 0.22, nz - 0.92, 0.065, 0.065, 0.16);
-  z -= glabellaDip * 0.025;
+  z -= glabellaDip * 0.014;
 
   const eyeSocket =
     gauss3(nx - 0.28, ny - 0.11, nz - 0.87, 0.17, 0.11, 0.25) +
@@ -130,7 +130,7 @@ function sculptFeedenHeadPoint(nx: number, ny: number, nz: number): [number, num
 
   const philtrumDip = gauss3(nx, ny + 0.255, nz - 0.9, 0.04, 0.055, 0.14);
   const upperLip = gauss3(nx, ny + 0.34, nz - 0.89, 0.175, 0.044, 0.18);
-  const mouthLineY = -0.385 - 0.008 * Math.min(1, (nx / 0.21) * (nx / 0.21));
+  const mouthLineY = -0.388 + 0.014 * Math.min(1, (nx / 0.21) * (nx / 0.21));
   const mouthCrease = gauss3(nx, ny - mouthLineY, nz - 0.89, 0.19, 0.022, 0.16);
   const lowerLip = gauss3(nx, ny + 0.425, nz - 0.87, 0.155, 0.048, 0.18);
   const mentolabial = gauss3(nx, ny + 0.545, nz - 0.83, 0.16, 0.052, 0.18);
@@ -468,12 +468,12 @@ function createFeedenFaceTexture(): THREE.CanvasTexture | null {
   ctx.ellipse(cx, height * 0.631, 31, 7.6, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.strokeStyle = "rgba(82, 44, 36, 0.8)";
-  ctx.lineWidth = 2.4;
+  ctx.strokeStyle = "rgba(82, 44, 36, 0.72)";
+  ctx.lineWidth = 2.3;
   ctx.lineCap = "round";
   ctx.beginPath();
-  ctx.moveTo(cx - 30, height * 0.633);
-  ctx.quadraticCurveTo(cx, height * 0.629, cx + 30, height * 0.633);
+  ctx.moveTo(cx - 30, height * 0.629);
+  ctx.quadraticCurveTo(cx, height * 0.635, cx + 30, height * 0.629);
   ctx.stroke();
 
   const lowerLipHighlight = ctx.createRadialGradient(cx, height * 0.641, 1, cx, height * 0.641, 16);
@@ -739,7 +739,7 @@ function createFdnBadgeTexture(): THREE.CanvasTexture | null {
   ctx.lineWidth = 4;
   ctx.strokeRect(16, 18, 224, 92);
   ctx.fillStyle = "#8BFF2A";
-  ctx.font = "700 62px 'Space Grotesk', sans-serif";
+  ctx.font = "700 62px 'Bricolage Grotesque', sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText("FDN", 128, 66);
@@ -925,12 +925,12 @@ export function mountFeedenYodaScene(
     streamerFaceGroup.add(eyeball);
 
     const upperLid = new THREE.Mesh(
-      new THREE.SphereGeometry(0.115, 22, 16, -Math.PI / 2, Math.PI * 2, 0, Math.PI * 0.41),
+      new THREE.SphereGeometry(0.115, 22, 16, -Math.PI / 2, Math.PI * 2, 0, Math.PI * 0.36),
       eyelidMat,
     );
-    upperLid.position.set(side * 0.255, 0.116, 0.778);
-    upperLid.rotation.x = 0.2;
-    upperLid.rotation.z = side * 0.11;
+    upperLid.position.set(side * 0.255, 0.124, 0.778);
+    upperLid.rotation.x = 0.14;
+    upperLid.rotation.z = side * 0.02;
     streamerFaceGroup.add(upperLid);
 
     const lowerLid = new THREE.Mesh(
@@ -940,29 +940,29 @@ export function mountFeedenYodaScene(
         14,
         -Math.PI / 2,
         Math.PI * 2,
-        Math.PI * 0.68,
-        Math.PI * 0.32,
+        Math.PI * 0.72,
+        Math.PI * 0.28,
       ),
       eyelidMat,
     );
-    lowerLid.position.set(side * 0.255, 0.1, 0.779);
-    lowerLid.rotation.x = -0.16;
+    lowerLid.position.set(side * 0.255, 0.098, 0.779);
+    lowerLid.rotation.x = -0.14;
     streamerFaceGroup.add(lowerLid);
 
     const lashRim = new THREE.Mesh(
-      new THREE.TorusGeometry(0.098, 0.006, 8, 22, Math.PI * 0.66),
+      new THREE.TorusGeometry(0.098, 0.0055, 8, 22, Math.PI * 0.64),
       lashRimMat,
     );
-    lashRim.position.set(side * 0.255, 0.098, 0.858);
-    lashRim.rotation.z = Math.PI * 0.17 + side * 0.08;
+    lashRim.position.set(side * 0.255, 0.105, 0.858);
+    lashRim.rotation.z = Math.PI * 0.18;
     lashRim.rotation.y = side * -0.2;
     streamerFaceGroup.add(lashRim);
 
     const brow = new THREE.Mesh(browGeo, browMat);
     brow.scale.x = side;
-    brow.position.set(side * 0.26, 0.226, 0.858);
+    brow.position.set(side * 0.26, 0.242, 0.858);
     brow.rotation.y = side * -0.24;
-    brow.rotation.z = side * 0.055;
+    brow.rotation.z = side * -0.02;
     streamerFaceGroup.add(brow);
   }
   headAnchor.add(streamerFaceGroup);

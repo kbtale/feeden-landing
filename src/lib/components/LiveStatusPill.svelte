@@ -39,20 +39,11 @@
 </script>
 
 <div
-  class="inline-flex shrink-0 items-center gap-2 border px-2.5 py-1.5 font-mono text-xs font-medium tracking-[0.06em] uppercase whitespace-nowrap {status.isLive
+  class="inline-flex shrink-0 items-center gap-2 border px-2.5 py-1.5 text-xs font-semibold tracking-[0.05em] uppercase whitespace-nowrap {status.isLive
     ? 'border-fdn-lime bg-surface-900 text-fdn-lime'
     : 'border-rule-strong bg-surface-900 text-muted-ink'}"
   aria-live="polite"
 >
-  <span
-    class="inline-block h-2 w-2 shrink-0 {status.isLive
-      ? 'bg-fdn-lime motion-safe:animate-pulse'
-      : checking
-        ? 'bg-muted-ink'
-        : 'bg-rule-strong'}"
-    aria-hidden="true"
-  ></span>
-
   {#if checking}
     <span>{i18n.t.status.checking}</span>
   {:else if status.isLive}

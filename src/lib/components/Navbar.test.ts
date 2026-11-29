@@ -29,11 +29,11 @@ describe("Navbar component", () => {
     const user = userEvent.setup();
     render(NavbarHarness, { props: { status: createUnknownStatus() } });
 
-    const menuTrigger = screen.getByRole("button", { name: /Abrir menu de navegacion/i });
+    const menuTrigger = screen.getByRole("button", { name: /Abrir menú de navegación/i });
     await user.click(menuTrigger);
 
     const closeButton = await screen.findByRole("button", {
-      name: /Cerrar menu de navegacion/i,
+      name: /Cerrar menú de navegación/i,
     });
     expect(closeButton).toBeTruthy();
 
