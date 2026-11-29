@@ -67,17 +67,21 @@ function sculptPixarFeedenHead(nx: number, ny: number, nz: number): [number, num
   z += chinCenter * 0.1;
   y -= chinCenter * 0.042;
 
-  const jawGate = smoothstep(-0.08, 0.42, nz);
-  const submentalCutoff = -0.64 - frontMask * 0.2 + absX * 0.22;
-  const underJaw = smoothstep(submentalCutoff + 0.12, submentalCutoff - 0.26, y) * jawGate;
-  y += underJaw * 0.12;
-  z -= underJaw * 0.12;
-  x *= 1 - underJaw * 0.2;
+  const jawGate = smoothstep(0.12, 0.56, nz);
+  const submentalCutoff = -0.68 - frontMask * 0.16 + absX * 0.18;
+  const underJaw = smoothstep(submentalCutoff + 0.12, submentalCutoff - 0.24, y) * jawGate;
+  y += underJaw * 0.14;
+  z -= underJaw * 0.14;
+  x *= 1 - underJaw * 0.22;
 
-  const backLowerBlend = smoothstep(0.05, -0.58, nz) * smoothstep(-0.14, -0.92, ny);
-  z += backLowerBlend * 0.34;
-  x *= 1 - backLowerBlend * 0.36;
-  y += backLowerBlend * 0.04;
+  const sideBackUnderside = smoothstep(-0.52, -0.94, ny) * (1 - smoothstep(0.24, 0.68, nz));
+  y += sideBackUnderside * 0.36;
+  x *= 1 - sideBackUnderside * 0.52;
+  z = z * (1 - sideBackUnderside * 0.58) - sideBackUnderside * 0.12;
+
+  const backNapeCurve = smoothstep(0.05, -0.55, nz) * smoothstep(-0.14, -0.72, ny);
+  z += backNapeCurve * 0.22;
+  x *= 1 - backNapeCurve * 0.2;
 
   const noseBridge = gauss3(nx, ny - 0.01, nz - 0.96, 0.068, 0.185, 0.24);
   const noseTip = gauss3(nx, ny + 0.135, nz - 0.96, 0.078, 0.072, 0.22);
@@ -348,30 +352,28 @@ function createPixarFaceTexture(): THREE.CanvasTexture | null {
   for (let px = 0; px < width; px += 2) {
     const u = px / width;
     const distFromFront = Math.abs(u - 0.5);
-    if (distFromFront < 0.175) {
+    if (distFromFront < 0.205) {
       continue;
     }
 
-    const templeFeather = smoothstep(0.175, 0.205, distFromFront);
+    const templeFeather = smoothstep(0.205, 0.238, distFromFront);
     const earDist = Math.abs(distFromFront - 0.258);
     const earArch = Math.exp(-Math.pow(earDist / 0.036, 2));
-    const sideburnDist = Math.abs(distFromFront - 0.222);
-    const sideburnDip = Math.exp(-Math.pow(sideburnDist / 0.018, 2));
-    const backMask = smoothstep(0.275, 0.37, distFromFront);
+    const backMask = smoothstep(0.285, 0.38, distFromFront);
 
-    const solidEndY = height * (0.43 + backMask * 0.1 - earArch * 0.04 + sideburnDip * 0.055);
-    const fadeEndY = height * (0.57 + backMask * 0.145 - earArch * 0.085 + sideburnDip * 0.075);
+    const solidEndY = height * (0.39 + backMask * 0.12 - earArch * 0.025);
+    const fadeEndY = height * (0.485 + backMask * 0.175 - earArch * 0.03);
 
     const colGrad = ctx.createLinearGradient(0, height * 0.2, 0, fadeEndY);
-    colGrad.addColorStop(0, `rgba(16, 18, 23, ${(0.96 * templeFeather).toFixed(3)})`);
+    colGrad.addColorStop(0, `rgba(16, 18, 23, ${(0.94 * templeFeather).toFixed(3)})`);
     const solidStop = clamp01((solidEndY - height * 0.2) / (fadeEndY - height * 0.2));
     colGrad.addColorStop(
-      Math.max(0.15, Math.min(0.72, solidStop)),
-      `rgba(20, 22, 27, ${(0.9 * templeFeather).toFixed(3)})`,
+      Math.max(0.15, Math.min(0.7, solidStop)),
+      `rgba(20, 22, 27, ${(0.84 * templeFeather).toFixed(3)})`,
     );
     colGrad.addColorStop(
-      Math.max(0.45, Math.min(0.88, solidStop + 0.2)),
-      `rgba(34, 30, 30, ${(0.44 * templeFeather).toFixed(3)})`,
+      Math.max(0.42, Math.min(0.86, solidStop + 0.18)),
+      `rgba(36, 30, 28, ${(0.36 * templeFeather).toFixed(3)})`,
     );
     colGrad.addColorStop(1, "rgba(48, 38, 32, 0)");
 
@@ -384,24 +386,22 @@ function createPixarFaceTexture(): THREE.CanvasTexture | null {
     buzzSeed = (buzzSeed * 16807) % 2147483647;
     return (buzzSeed - 1) / 2147483646;
   };
-  for (let i = 0; i < 4200; i++) {
+  for (let i = 0; i < 3600; i++) {
     const u = buzzRand();
     const distFromFront = Math.abs(u - 0.5);
-    if (distFromFront < 0.182) {
+    if (distFromFront < 0.212) {
       continue;
     }
-    const templeFeather = smoothstep(0.182, 0.212, distFromFront);
+    const templeFeather = smoothstep(0.212, 0.242, distFromFront);
     const earDist = Math.abs(distFromFront - 0.258);
     const earArch = Math.exp(-Math.pow(earDist / 0.036, 2));
-    const sideburnDist = Math.abs(distFromFront - 0.222);
-    const sideburnDip = Math.exp(-Math.pow(sideburnDist / 0.018, 2));
-    const backMask = smoothstep(0.275, 0.37, distFromFront);
+    const backMask = smoothstep(0.285, 0.38, distFromFront);
 
-    const topY = height * (0.4 + backMask * 0.08 - earArch * 0.04);
-    const botY = height * (0.57 + backMask * 0.145 - earArch * 0.085 + sideburnDip * 0.075);
+    const topY = height * (0.38 + backMask * 0.09 - earArch * 0.025);
+    const botY = height * (0.485 + backMask * 0.175 - earArch * 0.03);
     const t = buzzRand();
     const py = topY + t * (botY - topY);
-    const alpha = (1 - t) * 0.32 * templeFeather;
+    const alpha = (1 - t) * 0.28 * templeFeather;
     if (alpha < 0.03) {
       continue;
     }
@@ -720,13 +720,6 @@ export function buildFeedenCharacter(): FeedenCharacterRig {
     sheenColor: new THREE.Color("#E8B48A"),
   });
 
-  const neckShadowMat = new THREE.MeshPhysicalMaterial({
-    color: 0xa66d48,
-    roughness: 0.58,
-    metalness: 0.0,
-    envMapIntensity: 0.36,
-  });
-
   const headMesh = new THREE.Mesh(createPixarHeadGeometry(), skinMaterial);
   headAnchor.add(headMesh);
 
@@ -869,13 +862,6 @@ export function buildFeedenCharacter(): FeedenCharacterRig {
   neckCore.position.set(0, -0.46, -0.12);
   neckCore.rotation.x = 0.08;
   group.add(neckCore);
-
-  const neckShadowRing = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.325, 0.335, 0.14, 28),
-    neckShadowMat,
-  );
-  neckShadowRing.position.set(0, -0.25, -0.1);
-  group.add(neckShadowRing);
 
   const { map: shirtMap, bumpMap: shirtBumpMap } = createNavyShirtTextures();
   if (shirtMap) {
