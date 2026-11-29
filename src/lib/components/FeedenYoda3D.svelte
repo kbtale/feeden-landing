@@ -8,6 +8,7 @@
     callouts?: readonly YouTubeVideoItem[];
     activeCode?: string | null;
     showCallouts?: boolean;
+    onSelectCallout?: (code: string) => void;
   }
 
   let {
@@ -15,9 +16,12 @@
     callouts = [],
     activeCode = null,
     showCallouts = false,
+    onSelectCallout,
   }: Props = $props();
 
   const i18n = getI18n();
+  const calloutOpacity = $derived(Math.min(1, Math.max(0, (progress - 0.55) / 0.35)));
+  const calloutsInteractive = $derived(calloutOpacity >= 0.45);
 
   let frameEl = $state<HTMLElement | null>(null);
   let canvasEl = $state<HTMLCanvasElement | null>(null);
@@ -158,19 +162,31 @@
   {/if}
 
   {#if showCallouts && callouts.length > 0}
-    <div class="pointer-events-none absolute inset-0 hidden stack:block" aria-hidden="true">
+    <div
+      class="pointer-events-none absolute inset-0 hidden stack:block"
+      aria-hidden={!calloutsInteractive}
+    >
       {#each callouts as item (item.code)}
         {@const isActive = activeCode === item.code}
-        <span
-          class="absolute -translate-x-1/2 -translate-y-1/2 rounded-[3px] px-2 py-1 font-mono text-[11px] leading-none tracking-[0.04em] whitespace-nowrap transition-[opacity,transform,background-color,color] duration-200 {isActive
-            ? 'z-10 scale-105 bg-fdn-lime text-obsidian'
-            : 'bg-surface-900/95 text-off-white/90'}"
+        <a
+          href={item.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabindex={calloutsInteractive ? 0 : -1}
+          aria-label={`${item.tag[i18n.locale]}: ${item.title}`}
+          onmouseenter={() => onSelectCallout?.(item.code)}
+          onfocus={() => onSelectCallout?.(item.code)}
+          class="absolute -translate-x-1/2 -translate-y-1/2 rounded-[4px] border px-2.5 py-1.5 font-mono text-[11px] leading-none tracking-[0.04em] whitespace-nowrap no-underline transition-[opacity,transform,background-color,color,border-color] duration-200 {calloutsInteractive
+            ? 'pointer-events-auto cursor-pointer'
+            : 'pointer-events-none'} {isActive
+            ? 'z-10 scale-105 border-fdn-lime bg-fdn-lime font-medium text-obsidian hover:brightness-110'
+            : 'border-off-white/12 bg-surface-900/95 text-off-white/90 hover:border-fdn-lime hover:text-fdn-lime'}"
           style:left={`${item.x}%`}
           style:top={`${item.y}%`}
-          style:opacity={Math.min(1, Math.max(0, (progress - 0.55) / 0.35))}
+          style:opacity={calloutOpacity}
         >
           {item.tag[i18n.locale]}
-        </span>
+        </a>
       {/each}
     </div>
   {/if}

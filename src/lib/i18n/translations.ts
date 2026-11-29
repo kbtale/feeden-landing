@@ -66,7 +66,7 @@ export interface Translations {
     offlineValue: string;
     lineItemsSuffix: string;
     viewChannel: string;
-    copyLink: string;
+    goToKick: string;
   };
   splitSlab: {
     eyebrow: string;
@@ -161,9 +161,9 @@ export interface Translations {
 export const translations: Record<Locale, Translations> = {
   es: {
     meta: {
-      title: "Feeden (FDN) | Streams en vivo en Kick",
+      title: "Feeden (FDN) | Streamer argentino en vivo en Kick",
       description:
-        "Sitio oficial de Feeden (FDN). Streams en Kick, videos en YouTube, Just Chatting, reacciones, desafíos y partidas de Fortnite, Clash of Clans y GTA VI.",
+        "Sitio oficial de Feeden (FDN), streamer argentino en Kick. Just Chatting, reacciones, retos y partidas de Fortnite, Clash of Clans y GTA VI en vivo, YouTube y comunidad.",
     },
     a11y: {
       skipToContent: "Ir al contenido principal",
@@ -213,7 +213,7 @@ export const translations: Record<Locale, Translations> = {
       eyebrow: "YOUTUBE · @FEEDEN_",
       heading: "Lo último en YouTube.",
       subheading:
-        "Retos largos, reacciones y las mejores partidas del stream, directo del canal oficial.",
+        "Retos, reacciones y las mejores partidas del stream, directo del canal oficial.",
       cardHeader: "ÚLTIMOS VIDEOS",
       modeStreamer: "Feeden",
       modeFdn: "Modo FDN",
@@ -228,7 +228,7 @@ export const translations: Record<Locale, Translations> = {
       offlineValue: "@Feeden_",
       lineItemsSuffix: "videos recientes",
       viewChannel: "Ver canal",
-      copyLink: "Copiar Kick",
+      goToKick: "Ir a Kick",
     },
     splitSlab: {
       eyebrow: "KICK Y DISCORD",
@@ -257,9 +257,9 @@ export const translations: Record<Locale, Translations> = {
         },
         {
           id: "challenges",
-          title: "Desafíos y retos del canal",
+          title: "Retos del canal",
           points: [
-            "Retos de varios días como el de la PS5 y el GTA VI en 80 días",
+            "Retos como el de la PS5 y el GTA VI en 80 días",
             "Apuestas y dinámicas que define el chat en el momento",
             "Los mejores momentos después suben en videos, shorts y clips",
           ],
@@ -299,7 +299,7 @@ export const translations: Record<Locale, Translations> = {
       communityCardBody:
         "Avisos apenas prende Feeden, memes, partidas con el chat y canales para mandar tus videos, shorts y clips.",
       communityCardCta: "Entrar al Discord",
-      communityCardMeta: "discord.gg/jrHe634FU · Abierto a toda la comunidad",
+      communityCardMeta: "Abierto a toda la comunidad FDN",
     },
     stage: {
       playerTitle: "Stream en vivo de Feeden en Kick",
@@ -339,9 +339,9 @@ export const translations: Record<Locale, Translations> = {
         },
         {
           id: "challenges",
-          title: "Desafíos y retos",
+          title: "Retos",
           description:
-            "Retos de larga duración como los 80 días por la PS5 y el GTA VI, apuestas en vivo y dinámicas con el chat.",
+            "Retos como los 80 días por la PS5 y el GTA VI, apuestas en vivo y dinámicas con el chat.",
           cta: "Ver en TikTok",
         },
         {
@@ -410,9 +410,9 @@ export const translations: Record<Locale, Translations> = {
   },
   en: {
     meta: {
-      title: "Feeden (FDN) | Live Streams on Kick",
+      title: "Feeden (FDN) | Argentine Kick Streamer",
       description:
-        "Official site for Feeden (FDN). Kick livestreams, YouTube uploads, Just Chatting, reactions, challenges, and Fortnite, Clash of Clans, and GTA VI.",
+        "Official site for Feeden (FDN), Argentine streamer on Kick. Just Chatting, reactions, challenges, Fortnite, Clash of Clans, GTA VI, YouTube uploads, and the FDN community.",
     },
     a11y: {
       skipToContent: "Skip to main content",
@@ -462,7 +462,7 @@ export const translations: Record<Locale, Translations> = {
       eyebrow: "YOUTUBE · @FEEDEN_",
       heading: "Latest on YouTube.",
       subheading:
-        "Big challenges, live reactions, and the best moments from stream, straight from the official channel.",
+        "Challenges, live reactions, and the best moments from stream, straight from the official channel.",
       cardHeader: "LATEST VIDEOS",
       modeStreamer: "Feeden",
       modeFdn: "FDN Mode",
@@ -477,7 +477,7 @@ export const translations: Record<Locale, Translations> = {
       offlineValue: "@Feeden_",
       lineItemsSuffix: "recent uploads",
       viewChannel: "Open channel",
-      copyLink: "Copy Kick",
+      goToKick: "Go to Kick",
     },
     splitSlab: {
       eyebrow: "KICK & DISCORD",
@@ -506,9 +506,9 @@ export const translations: Record<Locale, Translations> = {
         },
         {
           id: "challenges",
-          title: "Challenges & stream dares",
+          title: "Challenges",
           points: [
-            "Multi-day challenges like the 80-day PS5 and GTA VI run",
+            "Challenges like the 80-day PS5 and GTA VI run",
             "Live bets and twists decided by chat on the spot",
             "Top stream highlights land in YouTube uploads, shorts, and clips",
           ],
@@ -548,7 +548,7 @@ export const translations: Record<Locale, Translations> = {
       communityCardBody:
         "Instant live pings when Feeden starts streaming, memes, games with chat, and channels to share videos, shorts, and clips.",
       communityCardCta: "Join Discord",
-      communityCardMeta: "discord.gg/jrHe634FU · Open to the whole community",
+      communityCardMeta: "Open to the whole FDN community",
     },
     stage: {
       playerTitle: "Feeden live stream on Kick",
@@ -588,9 +588,9 @@ export const translations: Record<Locale, Translations> = {
         },
         {
           id: "challenges",
-          title: "Challenges & dares",
+          title: "Challenges",
           description:
-            "Multi-day challenges like the 80-day PS5 and GTA VI run, live dares, and chat-powered events.",
+            "Challenges like the 80-day PS5 and GTA VI run, live dares, and chat-powered events.",
           cta: "Watch on TikTok",
         },
         {
