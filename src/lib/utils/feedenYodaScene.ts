@@ -65,67 +65,61 @@ function sculptFeedenHeadPoint(nx: number, ny: number, nz: number): [number, num
   const frontMask = smoothstep(-0.15, 0.45, nz);
   const backMask = smoothstep(0.1, -0.55, nz);
 
-  let y = ny * 0.98;
-  let x = nx * 0.8;
+  let y = ny * 0.99;
+  let x = nx * 0.81;
   let z = nz * (0.9 + backMask * 0.08);
 
   const sidePlaneLimit =
-    0.74 -
-    smoothstep(0.08, -0.52, ny) * 0.11 -
-    smoothstep(-0.48, -0.94, ny) * 0.24;
-  const sideRegion = smoothstep(0.32, 0.78, absX) * (1 - smoothstep(0.62, 0.94, ny));
-  const clampedAbsX = softMin(Math.abs(x), sidePlaneLimit, 0.11);
+    0.75 -
+    smoothstep(0.05, -0.58, ny) * 0.14 -
+    smoothstep(-0.46, -0.94, ny) * 0.28;
+  const sideRegion = smoothstep(0.36, 0.82, absX) * (1 - smoothstep(0.62, 0.94, ny));
+  const clampedAbsX = softMin(Math.abs(x), sidePlaneLimit, 0.2);
   x = signX * (Math.abs(x) * (1 - sideRegion) + clampedAbsX * sideRegion);
 
   const foreheadFlatten =
     smoothstep(0.28, 0.72, ny) * smoothstep(0.35, 0.85, nz) * (1 - smoothstep(0.45, 0.85, absX));
-  z -= foreheadFlatten * 0.05;
+  z -= foreheadFlatten * 0.04;
 
   const browRidgeY = 0.255 + 0.015 * Math.min(1, absX * 1.8);
   const browShelf = gauss3(nx, ny - browRidgeY, nz - 0.86, 0.45, 0.085, 0.26);
-  z += browShelf * 0.068;
+  z += browShelf * 0.062;
 
   const glabellaDip = gauss3(nx, ny - 0.22, nz - 0.92, 0.065, 0.065, 0.16);
-  z -= glabellaDip * 0.014;
+  z -= glabellaDip * 0.012;
 
   const eyeSocket =
     gauss3(nx - 0.28, ny - 0.11, nz - 0.87, 0.17, 0.11, 0.25) +
     gauss3(nx + 0.28, ny - 0.11, nz - 0.87, 0.17, 0.11, 0.25);
-  z -= eyeSocket * 0.095;
+  z -= eyeSocket * 0.09;
 
-  const zygomatic = gauss3(absX - 0.56, ny + 0.02, nz - 0.62, 0.25, 0.17, 0.34);
-  x += signX * zygomatic * 0.042;
-  z += zygomatic * 0.036;
+  const zygomatic = gauss3(absX - 0.56, ny + 0.02, nz - 0.62, 0.28, 0.2, 0.36);
+  x += signX * zygomatic * 0.028;
+  z += zygomatic * 0.028;
 
-  const buccalSubtle = gauss3(absX - 0.48, ny + 0.25, nz - 0.52, 0.24, 0.2, 0.34);
-  x -= signX * buccalSubtle * 0.018;
-  z -= buccalSubtle * 0.014;
+  const gonialCorner = gauss3(absX - 0.54, ny + 0.44, nz + 0.02, 0.24, 0.2, 0.34);
+  x += signX * gonialCorner * 0.014;
 
-  const gonialCorner = gauss3(absX - 0.56, ny + 0.43, nz + 0.02, 0.22, 0.18, 0.3);
-  x += signX * gonialCorner * 0.042;
+  const jawBody = gauss3(absX - 0.3, ny + 0.62, nz - 0.48, 0.26, 0.18, 0.34) * frontMask;
+  x += signX * jawBody * 0.012;
+  z += jawBody * 0.028;
 
-  const jawBody = gauss3(absX - 0.33, ny + 0.6, nz - 0.46, 0.24, 0.15, 0.32) * frontMask;
-  x += signX * jawBody * 0.028;
-  z += jawBody * 0.042;
+  const chinCenter = gauss3(nx, ny + 0.73, nz - 0.58, 0.26, 0.18, 0.32);
+  z += chinCenter * 0.095;
+  y -= chinCenter * 0.04;
 
-  const chinCenter = gauss3(nx, ny + 0.72, nz - 0.58, 0.24, 0.16, 0.3);
-  const chinCorners = gauss3(absX - 0.16, ny + 0.71, nz - 0.55, 0.15, 0.14, 0.26);
-  z += chinCenter * 0.11 + chinCorners * 0.038;
-  x += signX * chinCorners * 0.022;
-  y -= chinCenter * 0.035;
+  const submentalCutoff = -0.6 - frontMask * 0.24 + absX * 0.26;
+  const underJaw = smoothstep(submentalCutoff + 0.1, submentalCutoff - 0.24, y);
+  y += underJaw * 0.13;
+  z -= underJaw * 0.12 * frontMask;
+  x *= 1 - underJaw * 0.2;
 
-  const submentalCutoff = -0.58 - frontMask * 0.24 + absX * 0.28;
-  const underJaw = smoothstep(submentalCutoff + 0.08, submentalCutoff - 0.22, y);
-  y += underJaw * 0.15;
-  z -= underJaw * 0.14 * frontMask;
-  x *= 1 - underJaw * 0.22;
-
-  const noseBridge = gauss3(nx, ny - 0.01, nz - 0.96, 0.072, 0.2, 0.24);
-  const noseTip = gauss3(nx, ny + 0.13, nz - 0.96, 0.078, 0.076, 0.22);
+  const noseBridge = gauss3(nx, ny - 0.01, nz - 0.96, 0.074, 0.2, 0.24);
+  const noseTip = gauss3(nx, ny + 0.13, nz - 0.96, 0.08, 0.076, 0.22);
   const noseWings =
     gauss3(nx - 0.095, ny + 0.155, nz - 0.92, 0.056, 0.045, 0.16) +
     gauss3(nx + 0.095, ny + 0.155, nz - 0.92, 0.056, 0.045, 0.16);
-  z += noseBridge * 0.095 + noseTip * 0.16 + noseWings * 0.048;
+  z += noseBridge * 0.09 + noseTip * 0.155 + noseWings * 0.046;
   y -= noseTip * 0.014;
 
   const philtrumDip = gauss3(nx, ny + 0.255, nz - 0.9, 0.04, 0.055, 0.14);
@@ -135,11 +129,11 @@ function sculptFeedenHeadPoint(nx: number, ny: number, nz: number): [number, num
   const lowerLip = gauss3(nx, ny + 0.425, nz - 0.87, 0.155, 0.048, 0.18);
   const mentolabial = gauss3(nx, ny + 0.545, nz - 0.83, 0.16, 0.052, 0.18);
   z +=
-    -philtrumDip * 0.016 +
-    upperLip * 0.055 -
-    mouthCrease * 0.036 +
-    lowerLip * 0.062 -
-    mentolabial * 0.042;
+    -philtrumDip * 0.015 +
+    upperLip * 0.054 -
+    mouthCrease * 0.034 +
+    lowerLip * 0.06 -
+    mentolabial * 0.038;
 
   return [x, y, z];
 }
