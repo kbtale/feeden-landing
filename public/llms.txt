@@ -33,4 +33,4 @@ Feeden is a Spanish-speaking Argentine streamer (es-AR) who streams live on Kick
 
 ## Extended Reference
 
-- [Full Knowledge Sheet (llms-full.txt)](https://feeden-landing.vercel.app/llms-full.txt): Detailed bilingual (ES/EN) fact sheet and Q&A for AI assistants and answer engines.
+- [Full Knowledge Sheet (llms-full.txt)](https://fdn.labestiaenlacueva.com/llms-full.txt): Detailed bilingual (ES/EN) fact sheet and Q&A for AI assistants and answer engines.

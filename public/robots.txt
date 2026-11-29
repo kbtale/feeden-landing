@@ -31,5 +31,5 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://feeden-landing.vercel.app/sitemap.xml
-# LLMs context: https://feeden-landing.vercel.app/llms.txt
+Sitemap: https://fdn.labestiaenlacueva.com/sitemap.xml
+# LLMs context: https://fdn.labestiaenlacueva.com/llms.txt

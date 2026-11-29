@@ -3,6 +3,19 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "feeden-landing.vercel.app"
+        }
+      ],
+      "destination": "https://fdn.labestiaenlacueva.com/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -16,7 +29,7 @@
       "headers": [
         {
           "key": "Link",
-          "value": "<https://feeden-landing.vercel.app/llms.txt>; rel=\"alternate\"; type=\"text/plain\""
+          "value": "<https://fdn.labestiaenlacueva.com/llms.txt>; rel=\"alternate\"; type=\"text/plain\""
         }
       ]
     },
