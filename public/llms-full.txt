@@ -13,7 +13,7 @@ Feeden (FDN) es un streamer argentino y creador de contenido que transmite en vi
 - Primary Language: Spanish (es-AR)
 - Primary Livestream Platform: Kick (https://kick.com/feeden)
 - Main Content Categories: Just Chatting, Live Reactions, Challenges (Retos), Gaming (Fortnite, Clash of Clans, GTA VI)
-- Official Website: https://feeden-landing.vercel.app/
+- Official Website: https://fdn.labestiaenlacueva.com/
 
 ## Official Links
 - Kick: https://kick.com/feeden

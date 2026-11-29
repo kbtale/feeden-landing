@@ -4,17 +4,17 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml"
 >
   <url>
-    <loc>https://feeden-landing.vercel.app/</loc>
+    <loc>https://fdn.labestiaenlacueva.com/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="es-AR" href="https://feeden-landing.vercel.app/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://feeden-landing.vercel.app/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://feeden-landing.vercel.app/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://feeden-landing.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="es-AR" href="https://fdn.labestiaenlacueva.com/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://fdn.labestiaenlacueva.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fdn.labestiaenlacueva.com/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fdn.labestiaenlacueva.com/" />
   </url>
   <url>
-    <loc>https://feeden-landing.vercel.app/llms.txt</loc>
+    <loc>https://fdn.labestiaenlacueva.com/llms.txt</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
