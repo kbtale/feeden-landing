@@ -64,7 +64,7 @@ describe("CommunityHub and SubmitChannelDialog", () => {
 
     await user.click(screen.getByRole("tab", { name: "TikTok" }));
     expect(
-      screen.getByText(/Todavia no hay cuentas en esta categoria/i),
+      screen.getByText(/Todavía no hay cuentas en esta categoría/i),
     ).toBeTruthy();
   });
 });

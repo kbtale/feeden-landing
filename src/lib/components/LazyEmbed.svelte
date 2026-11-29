@@ -149,10 +149,9 @@
         class="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-surface-900 p-6 text-center"
         aria-live="polite"
       >
-        <div class="flex items-center gap-2 font-mono text-xs tracking-[0.08em] text-fdn-lime uppercase">
-          <span class="inline-block h-2 w-2 bg-fdn-lime motion-safe:animate-pulse" aria-hidden="true"></span>
-          <span>{i18n.t.stage.skeletonLabel}</span>
-        </div>
+        <p class="text-xs font-medium tracking-[0.06em] text-fdn-lime uppercase">
+          {i18n.t.stage.skeletonLabel}
+        </p>
         <a
           href={fallbackUrl}
           target="_blank"

@@ -15,11 +15,11 @@
   import SocialIcons from "./SocialIcons.svelte";
 
   interface Props {
-    status: KickStreamStatus;
+    status?: KickStreamStatus;
     checking?: boolean;
   }
 
-  let { status }: Props = $props();
+  let {}: Props = $props();
   const i18n = getI18n();
 
   let isAtTop = $state(true);
@@ -115,26 +115,14 @@
       <div class="flex items-center gap-3">
         <LanguageSwitch />
 
-        {#if status.isLive}
-          <a
-            href={KICK_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="fdn-btn-primary !min-h-[32px] !px-4 !text-[13px]"
-          >
-            <span class="inline-block h-2 w-2 rounded-full bg-obsidian" aria-hidden="true"></span>
-            <span>{i18n.t.nav.watchKick}</span>
-          </a>
-        {:else}
-          <a
-            href={KICK_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="fdn-btn-primary !min-h-[32px] !px-4 !text-[13px]"
-          >
-            <span>{i18n.t.nav.watchKick}</span>
-          </a>
-        {/if}
+        <a
+          href={KICK_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="fdn-btn-primary !min-h-[32px] !px-4 !text-[13px]"
+        >
+          <span>{i18n.t.nav.watchKick}</span>
+        </a>
       </div>
     </nav>
 

@@ -26,45 +26,22 @@
       </div>
 
       <div
-        class="relative hidden flex-col items-center justify-between border-l border-obsidian/15 bg-obsidian p-8 text-off-white stack:flex stack:w-[30%]"
+        class="hidden flex-col items-center justify-center gap-6 border-l border-obsidian/15 bg-obsidian p-10 text-off-white stack:flex stack:w-[30%]"
       >
-        <div class="flex w-full items-center justify-between font-mono text-[10px] tracking-[0.12em] text-muted-ink uppercase">
-          <span>FDN</span>
-          <span class="text-fdn-lime">KICK</span>
-        </div>
-
-        <div class="relative my-4 flex h-44 w-44 items-center justify-center">
-          <span
-            class="absolute top-0 left-0 h-3 w-3 border-t border-l border-fdn-lime/60"
-            aria-hidden="true"
-          ></span>
-          <span
-            class="absolute top-0 right-0 h-3 w-3 border-t border-r border-fdn-lime/60"
-            aria-hidden="true"
-          ></span>
-          <span
-            class="absolute bottom-0 left-0 h-3 w-3 border-b border-l border-fdn-lime/60"
-            aria-hidden="true"
-          ></span>
-          <span
-            class="absolute right-0 bottom-0 h-3 w-3 border-r border-b border-fdn-lime/60"
-            aria-hidden="true"
-          ></span>
-          <img
-            src="/logo-fdn.webp"
-            alt={i18n.t.closing.emblemAlt}
-            width="136"
-            height="136"
-            loading="lazy"
-            class="h-32 w-32 object-contain"
-          />
-        </div>
+        <img
+          src="/logo-fdn.webp"
+          alt={i18n.t.closing.emblemAlt}
+          width="148"
+          height="148"
+          loading="lazy"
+          class="h-36 w-36 object-contain"
+        />
 
         <a
           href={KICK_URL}
           target="_blank"
           rel="noopener noreferrer"
-          class="font-mono text-[11px] tracking-[0.06em] text-off-white/70 underline decoration-fdn-lime/40 underline-offset-4 transition-colors duration-150 hover:text-fdn-lime"
+          class="text-sm font-medium text-off-white/75 underline decoration-fdn-lime/45 underline-offset-4 transition-colors duration-150 hover:text-fdn-lime"
           translate="no"
         >
           kick.com/feeden

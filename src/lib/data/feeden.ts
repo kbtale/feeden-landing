@@ -65,7 +65,7 @@ export const OFFICIAL_SOCIALS: readonly SocialLink[] = [
     handle: "@fedenrios",
     url: "https://www.instagram.com/fedenrios",
     note: {
-      es: "Historias del dia a dia, avisos antes de prender y backstage.",
+      es: "Historias del día a día, avisos antes de prender y backstage.",
       en: "Daily stories, pre-stream pings, and behind-the-scenes updates.",
     },
   },
@@ -75,7 +75,7 @@ export const OFFICIAL_SOCIALS: readonly SocialLink[] = [
     handle: "@Feeden_",
     url: YOUTUBE_CHANNEL_URL,
     note: {
-      es: "Videos largos, la serie de 80 dias por la PS5 y GTA VI, retos y reacciones.",
+      es: "Videos largos, la serie de 80 días por la PS5 y GTA VI, retos y reacciones.",
       en: "Full uploads, the 80-day PS5 and GTA VI challenge series, gaming, and reactions.",
     },
   },
@@ -85,7 +85,7 @@ export const OFFICIAL_SOCIALS: readonly SocialLink[] = [
     handle: "@feeden_",
     url: TIKTOK_URL,
     note: {
-      es: "Recortes cortos, reacciones rapidas y clips virales diarios.",
+      es: "Recortes cortos, reacciones rápidas y clips virales diarios.",
       en: "Short cuts, quick reactions, and daily viral clips.",
     },
   },
@@ -95,7 +95,7 @@ export const OFFICIAL_SOCIALS: readonly SocialLink[] = [
     handle: "@Feeden_",
     url: X_PROFILE_URL,
     note: {
-      es: "Avisos de vivo, encuestas y ida y vuelta diario con el chat.",
+      es: "Avisos de vivo, encuestas y el ida y vuelta diario con el chat.",
       en: "Stream pings, polls, and daily back-and-forth with chat.",
     },
   },
@@ -105,7 +105,7 @@ export const OFFICIAL_SOCIALS: readonly SocialLink[] = [
     handle: "discord.gg/jrHe634FU",
     url: DISCORD_INVITE_URL,
     note: {
-      es: "Servidor oficial de la FDN: alertas de vivo, memes y desafios con el chat.",
+      es: "Servidor oficial de la FDN: alertas de vivo, memes y desafíos con el chat.",
       en: "Official FDN server for live alerts, memes, and community challenges.",
     },
   },
@@ -113,7 +113,7 @@ export const OFFICIAL_SOCIALS: readonly SocialLink[] = [
 
 export const YOUTUBE_VIDEOS: readonly YouTubeVideoItem[] = [
   {
-    code: "YT-01",
+    code: "01",
     videoId: "GmKpURtuTog",
     url: "https://www.youtube.com/watch?v=GmKpURtuTog",
     category: "challenges",
@@ -123,17 +123,17 @@ export const YOUTUBE_VIDEOS: readonly YouTubeVideoItem[] = [
     y: 24,
   },
   {
-    code: "YT-02",
+    code: "02",
     videoId: "kVeqRK5880Q",
     url: "https://www.youtube.com/watch?v=kVeqRK5880Q",
     category: "challenges",
-    title: "Mi Primer trabajo en el RETO | 80 DIAS PS5 y GTA 6",
-    tag: { es: "80 DIAS", en: "80 DAYS" },
+    title: "Mi Primer trabajo en el RETO | 80 DÍAS PS5 y GTA 6",
+    tag: { es: "80 DÍAS", en: "80 DAYS" },
     x: 87,
     y: 22,
   },
   {
-    code: "YT-03",
+    code: "03",
     videoId: "Fck-cG1A68g",
     url: "https://www.youtube.com/watch?v=Fck-cG1A68g",
     category: "challenges",
@@ -143,7 +143,7 @@ export const YOUTUBE_VIDEOS: readonly YouTubeVideoItem[] = [
     y: 8,
   },
   {
-    code: "YT-04",
+    code: "04",
     videoId: "zIUBj6gO5kM",
     url: "https://www.youtube.com/watch?v=zIUBj6gO5kM",
     category: "gaming",
@@ -153,27 +153,27 @@ export const YOUTUBE_VIDEOS: readonly YouTubeVideoItem[] = [
     y: 62,
   },
   {
-    code: "YT-05",
+    code: "05",
     videoId: "wkz3ympvAMg",
     url: "https://www.youtube.com/watch?v=wkz3ympvAMg",
     category: "gaming",
     title: "Este juego destruye la Tierra en 60 segundos",
-    tag: { es: "DESAFIO", en: "CHALLENGE" },
+    tag: { es: "DESAFÍO", en: "CHALLENGE" },
     x: 91,
     y: 58,
   },
   {
-    code: "YT-06",
+    code: "06",
     videoId: "FijWqsAf3p8",
     url: "https://www.youtube.com/watch?v=FijWqsAf3p8",
     category: "reactions",
-    title: "REACCION TRAILER RESIDENT EVIL CODE VERONICA",
-    tag: { es: "REACCION", en: "REACTION" },
+    title: "REACCIÓN TRÁILER RESIDENT EVIL CODE VERONICA",
+    tag: { es: "REACCIÓN", en: "REACTION" },
     x: 17,
     y: 89,
   },
   {
-    code: "YT-07",
+    code: "07",
     videoId: "JAk4QBJEENw",
     url: "https://www.youtube.com/watch?v=JAk4QBJEENw",
     category: "reactions",
@@ -203,7 +203,7 @@ export const COMMUNITY_ACCOUNTS: readonly CommunityAccount[] = [
     badge: "fan",
     url: "https://www.instagram.com/fdn_clips",
     description: {
-      es: "Recortes diarios, momentos picantes del chat y los mejores clips de cada transmision en Kick.",
+      es: "Recortes diarios, momentos picantes del chat y los mejores clips de cada transmisión en Kick.",
       en: "Daily cuts, standout chat moments, and top highlights clipped straight from each Kick broadcast.",
     },
   },
@@ -242,7 +242,7 @@ export const COMMUNITY_ACCOUNTS: readonly CommunityAccount[] = [
     badge: "fan",
     url: "https://www.instagram.com/feedenman",
     description: {
-      es: "Reels, ediciones rapidas y momentos clasicos de Feeden curados por la comunidad.",
+      es: "Reels, ediciones rápidas y momentos clásicos de Feeden curados por la comunidad.",
       en: "Reels, fast edits, and classic Feeden moments curated by fans.",
     },
   },
