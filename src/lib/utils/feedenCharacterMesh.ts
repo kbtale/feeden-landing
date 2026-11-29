@@ -36,7 +36,7 @@ function sculptPixarFeedenHead(nx: number, ny: number, nz: number): [number, num
 
   let y = ny * 0.99;
   let x = nx * 0.785;
-  let z = nz * (0.89 + backMask * 0.08);
+  let z = nz * (0.89 + backMask * 0.05);
 
   const sideLimit =
     0.725 -
@@ -67,11 +67,17 @@ function sculptPixarFeedenHead(nx: number, ny: number, nz: number): [number, num
   z += chinCenter * 0.1;
   y -= chinCenter * 0.042;
 
-  const submentalCutoff = -0.58 - frontMask * 0.25 + absX * 0.28;
-  const underJaw = smoothstep(submentalCutoff + 0.1, submentalCutoff - 0.24, y);
-  y += underJaw * 0.145;
-  z -= underJaw * 0.135 * frontMask;
-  x *= 1 - underJaw * 0.24;
+  const jawGate = smoothstep(-0.08, 0.42, nz);
+  const submentalCutoff = -0.64 - frontMask * 0.2 + absX * 0.22;
+  const underJaw = smoothstep(submentalCutoff + 0.12, submentalCutoff - 0.26, y) * jawGate;
+  y += underJaw * 0.12;
+  z -= underJaw * 0.12;
+  x *= 1 - underJaw * 0.2;
+
+  const backLowerBlend = smoothstep(0.05, -0.58, nz) * smoothstep(-0.14, -0.92, ny);
+  z += backLowerBlend * 0.34;
+  x *= 1 - backLowerBlend * 0.36;
+  y += backLowerBlend * 0.04;
 
   const noseBridge = gauss3(nx, ny - 0.01, nz - 0.96, 0.068, 0.185, 0.24);
   const noseTip = gauss3(nx, ny + 0.135, nz - 0.96, 0.078, 0.072, 0.22);
@@ -185,7 +191,7 @@ function createSculptedVinylHair(hairMaterial: THREE.Material): THREE.Group {
     -Math.PI / 2,
     Math.PI * 2,
     0,
-    Math.PI * 0.62,
+    Math.PI * 0.56,
   );
   const posAttr = innerCapGeo.attributes.position as THREE.BufferAttribute;
   for (let i = 0; i < posAttr.count; i++) {
@@ -195,16 +201,18 @@ function createSculptedVinylHair(hairMaterial: THREE.Material): THREE.Group {
     const frontW = smoothstep(0.12, 0.65, nz);
     const backW = smoothstep(-0.1, -0.6, nz);
     const sideW = 1 - Math.max(frontW, backW);
-    const minY = frontW * 0.56 + sideW * 0.34 + backW * -0.32;
-    const y = Math.max(ny * 1.04 + 0.04, minY);
-    const x = nx * (0.81 + backW * 0.03 + sideW * 0.015);
-    const z = nz * (0.895 + backW * 0.08 + frontW * 0.01);
+    const minY = frontW * 0.56 + sideW * 0.36 + backW * 0.05;
+    const rawY = ny * 1.04 + 0.04;
+    const y = Math.max(rawY, minY);
+    const rimTuck = 1 - smoothstep(minY + 0.16, minY, rawY) * 0.06;
+    const x = nx * (0.805 + backW * 0.02 + sideW * 0.01) * rimTuck;
+    const z = nz * (0.89 + backW * 0.045 + frontW * 0.01) * rimTuck;
     posAttr.setXYZ(i, x, y, z);
   }
   innerCapGeo.computeVertexNormals();
   group.add(new THREE.Mesh(innerCapGeo, hairMaterial));
 
-  const crownCount = 28;
+  const crownCount = 30;
   for (let i = 0; i < crownCount; i++) {
     const az = (i / crownCount) * Math.PI * 2 - Math.PI;
     const sinA = Math.sin(az);
@@ -216,13 +224,13 @@ function createSculptedVinylHair(hairMaterial: THREE.Material): THREE.Group {
     const hash = Math.sin(i * 17.131) * 43758.5453;
     const frac = hash - Math.floor(hash);
 
-    const rx = 0.845 + sideMask * 0.04;
-    const rz = 0.935 + backMask * 0.08 + frontMask * 0.04;
+    const rx = 0.84 + sideMask * 0.032;
+    const rz = 0.93 + backMask * 0.05 + frontMask * 0.04;
 
     const tipY =
       frontMask * (0.31 + (frac - 0.5) * 0.09) +
-      sideMask * (0.24 + (frac - 0.5) * 0.06) +
-      backMask * (-0.34 + (frac - 0.5) * 0.07);
+      sideMask * (0.2 + (frac - 0.5) * 0.06) +
+      backMask * (-0.16 + (frac - 0.5) * 0.07);
 
     const sweepOffset = frontMask * (sinA > 0 ? 0.05 : -0.03) + (frac - 0.5) * 0.035;
     const tipAz = az + sweepOffset;
@@ -237,19 +245,19 @@ function createSculptedVinylHair(hairMaterial: THREE.Material): THREE.Group {
       cosA * rz * 0.99 + frontMask * 0.035,
     );
     const p3 = new THREE.Vector3(
-      tSin * rx * (0.98 + frontMask * 0.035),
-      (0.66 + tipY) * 0.5,
-      tCos * rz * (0.98 + frontMask * 0.045),
+      tSin * rx * (0.96 + frontMask * 0.05),
+      (0.64 + tipY) * 0.5,
+      tCos * rz * (0.96 + frontMask * 0.06),
     );
     const p4 = new THREE.Vector3(
-      tSin * rx * (0.9 + frontMask * 0.055),
+      tSin * rx * (0.85 + frontMask * 0.1),
       tipY,
-      tCos * rz * (0.9 + frontMask * 0.065),
+      tCos * rz * (0.84 + frontMask * 0.12),
     );
 
     const curve = new THREE.CatmullRomCurve3([p0, p1, p2, p3, p4]);
-    const strandW = frontMask > 0.35 ? 0.14 + frac * 0.032 : 0.155 + frac * 0.035;
-    const strandThick = frontMask > 0.35 ? 0.065 + frac * 0.016 : 0.062 + frac * 0.014;
+    const strandW = frontMask > 0.35 ? 0.14 + frac * 0.032 : 0.145 + frac * 0.03;
+    const strandThick = frontMask > 0.35 ? 0.065 + frac * 0.016 : 0.052 + frac * 0.012;
     const geo = createTaperedHairStrandGeometry(curve, strandW, strandThick, 18, 8);
     group.add(new THREE.Mesh(geo, hairMaterial));
   }
@@ -337,13 +345,69 @@ function createPixarFaceTexture(): THREE.CanvasTexture | null {
   ctx.fillStyle = baseGrad;
   ctx.fillRect(0, 0, width, height);
 
-  const sideFade = ctx.createLinearGradient(0, height * 0.25, 0, height * 0.56);
-  sideFade.addColorStop(0, "rgba(18, 20, 24, 0.68)");
-  sideFade.addColorStop(0.55, "rgba(24, 24, 28, 0.3)");
-  sideFade.addColorStop(1, "rgba(24, 24, 28, 0)");
-  ctx.fillStyle = sideFade;
-  ctx.fillRect(0, height * 0.25, width * 0.34, height * 0.31);
-  ctx.fillRect(width * 0.66, height * 0.25, width * 0.34, height * 0.31);
+  for (let px = 0; px < width; px += 2) {
+    const u = px / width;
+    const distFromFront = Math.abs(u - 0.5);
+    if (distFromFront < 0.175) {
+      continue;
+    }
+
+    const templeFeather = smoothstep(0.175, 0.205, distFromFront);
+    const earDist = Math.abs(distFromFront - 0.258);
+    const earArch = Math.exp(-Math.pow(earDist / 0.036, 2));
+    const sideburnDist = Math.abs(distFromFront - 0.222);
+    const sideburnDip = Math.exp(-Math.pow(sideburnDist / 0.018, 2));
+    const backMask = smoothstep(0.275, 0.37, distFromFront);
+
+    const solidEndY = height * (0.43 + backMask * 0.1 - earArch * 0.04 + sideburnDip * 0.055);
+    const fadeEndY = height * (0.57 + backMask * 0.145 - earArch * 0.085 + sideburnDip * 0.075);
+
+    const colGrad = ctx.createLinearGradient(0, height * 0.2, 0, fadeEndY);
+    colGrad.addColorStop(0, `rgba(16, 18, 23, ${(0.96 * templeFeather).toFixed(3)})`);
+    const solidStop = clamp01((solidEndY - height * 0.2) / (fadeEndY - height * 0.2));
+    colGrad.addColorStop(
+      Math.max(0.15, Math.min(0.72, solidStop)),
+      `rgba(20, 22, 27, ${(0.9 * templeFeather).toFixed(3)})`,
+    );
+    colGrad.addColorStop(
+      Math.max(0.45, Math.min(0.88, solidStop + 0.2)),
+      `rgba(34, 30, 30, ${(0.44 * templeFeather).toFixed(3)})`,
+    );
+    colGrad.addColorStop(1, "rgba(48, 38, 32, 0)");
+
+    ctx.fillStyle = colGrad;
+    ctx.fillRect(px, height * 0.2, 2, fadeEndY - height * 0.2);
+  }
+
+  let buzzSeed = 4219;
+  const buzzRand = () => {
+    buzzSeed = (buzzSeed * 16807) % 2147483647;
+    return (buzzSeed - 1) / 2147483646;
+  };
+  for (let i = 0; i < 4200; i++) {
+    const u = buzzRand();
+    const distFromFront = Math.abs(u - 0.5);
+    if (distFromFront < 0.182) {
+      continue;
+    }
+    const templeFeather = smoothstep(0.182, 0.212, distFromFront);
+    const earDist = Math.abs(distFromFront - 0.258);
+    const earArch = Math.exp(-Math.pow(earDist / 0.036, 2));
+    const sideburnDist = Math.abs(distFromFront - 0.222);
+    const sideburnDip = Math.exp(-Math.pow(sideburnDist / 0.018, 2));
+    const backMask = smoothstep(0.275, 0.37, distFromFront);
+
+    const topY = height * (0.4 + backMask * 0.08 - earArch * 0.04);
+    const botY = height * (0.57 + backMask * 0.145 - earArch * 0.085 + sideburnDip * 0.075);
+    const t = buzzRand();
+    const py = topY + t * (botY - topY);
+    const alpha = (1 - t) * 0.32 * templeFeather;
+    if (alpha < 0.03) {
+      continue;
+    }
+    ctx.fillStyle = `rgba(14, 15, 19, ${alpha.toFixed(3)})`;
+    ctx.fillRect(u * width, py, 1.5, 1.5);
+  }
 
   const cx = width * 0.5;
   const fringeShadow = ctx.createLinearGradient(0, height * 0.25, 0, height * 0.42);
@@ -801,16 +865,16 @@ export function buildFeedenCharacter(): FeedenCharacterRig {
     headAnchor.add(brow);
   }
 
-  const neckCore = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.35, 0.56, 32), skinSolidMat);
-  neckCore.position.set(0, -0.45, -0.08);
-  neckCore.rotation.x = 0.06;
+  const neckCore = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.39, 0.64, 36), skinSolidMat);
+  neckCore.position.set(0, -0.46, -0.12);
+  neckCore.rotation.x = 0.08;
   group.add(neckCore);
 
   const neckShadowRing = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.286, 0.295, 0.14, 28),
+    new THREE.CylinderGeometry(0.325, 0.335, 0.14, 28),
     neckShadowMat,
   );
-  neckShadowRing.position.set(0, -0.26, -0.07);
+  neckShadowRing.position.set(0, -0.25, -0.1);
   group.add(neckShadowRing);
 
   const { map: shirtMap, bumpMap: shirtBumpMap } = createNavyShirtTextures();
@@ -846,23 +910,23 @@ export function buildFeedenCharacter(): FeedenCharacterRig {
 
   for (const side of [-1, 1]) {
     const armGroup = new THREE.Group();
-    armGroup.position.set(side * 1.12, -1.04, -0.07);
+    armGroup.position.set(side * 1.07, -1.07, -0.07);
     armGroup.rotation.z = side * 0.22;
 
-    const shoulderBall = new THREE.Mesh(new THREE.SphereGeometry(0.32, 24, 20), sleeveMat);
-    shoulderBall.scale.set(1.04, 0.92, 0.96);
+    const shoulderBall = new THREE.Mesh(new THREE.SphereGeometry(0.295, 24, 20), sleeveMat);
+    shoulderBall.scale.set(1.04, 0.9, 0.96);
     armGroup.add(shoulderBall);
 
-    const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.315, 0.275, 0.44, 28), sleeveMat);
+    const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.265, 0.44, 28), sleeveMat);
     sleeve.position.set(0, -0.22, 0);
     armGroup.add(sleeve);
 
-    const sleeveCuff = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.024, 12, 28), sleeveMat);
+    const sleeveCuff = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.023, 12, 28), sleeveMat);
     sleeveCuff.rotation.x = Math.PI / 2;
     sleeveCuff.position.set(0, -0.44, 0);
     armGroup.add(sleeveCuff);
 
-    const upperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.235, 0.22, 0.26, 24), skinSolidMat);
+    const upperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.225, 0.21, 0.26, 24), skinSolidMat);
     upperArm.position.set(0, -0.55, 0);
     armGroup.add(upperArm);
 
