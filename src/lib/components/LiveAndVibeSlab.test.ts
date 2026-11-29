@@ -8,12 +8,12 @@ describe("LiveAndVibeSlab component", () => {
     const user = userEvent.setup();
     render(LiveAndVibeSlabHarness, { props: { locale: "es" } });
 
-    expect(screen.getByText("Para ver el vivo sin vueltas.")).toBeTruthy();
+    expect(screen.getByText("Qué pasa cuando Feeden prende.")).toBeTruthy();
 
     const communitySwitch = screen.getByRole("button", { name: "Comunidad FDN" });
     await user.click(communitySwitch);
 
-    expect(screen.getByText("Para seguir en la FDN 24/7.")).toBeTruthy();
+    expect(screen.getByText("La FDN sigue en Discord.")).toBeTruthy();
     expect(screen.getAllByRole("link", { name: /Entrar al Discord/i }).length).toBeGreaterThan(0);
   });
 });

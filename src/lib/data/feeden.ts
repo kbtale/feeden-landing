@@ -85,8 +85,8 @@ export const OFFICIAL_SOCIALS: readonly SocialLink[] = [
     handle: "@feeden_",
     url: TIKTOK_URL,
     note: {
-      es: "Recortes cortos, reacciones rápidas y clips virales diarios.",
-      en: "Short cuts, quick reactions, and daily viral clips.",
+      es: "Shorts, reacciones rápidas y clips virales todos los días.",
+      en: "Shorts, quick reactions, and daily viral clips.",
     },
   },
   {
@@ -203,8 +203,8 @@ export const COMMUNITY_ACCOUNTS: readonly CommunityAccount[] = [
     badge: "fan",
     url: "https://www.instagram.com/fdn_clips",
     description: {
-      es: "Recortes diarios, momentos picantes del chat y los mejores clips de cada transmisión en Kick.",
-      en: "Daily cuts, standout chat moments, and top highlights clipped straight from each Kick broadcast.",
+      es: "Clips diarios, momentos picantes del chat y los mejores shorts de cada stream en Kick.",
+      en: "Daily clips, standout chat moments, and top shorts straight from each Kick stream.",
     },
   },
   {
@@ -229,8 +229,8 @@ export const COMMUNITY_ACCOUNTS: readonly CommunityAccount[] = [
     badge: "fan",
     url: "https://www.instagram.com/futbolclubfdn",
     description: {
-      es: "Club fan de la comunidad FDN con edits, momentos de reacciones y recortes diarios del stream.",
-      en: "FDN fan club page posting edits, reaction moments, and daily stream cuts.",
+      es: "Club fan de la comunidad FDN con edits, momentos de reacciones y clips diarios del stream.",
+      en: "FDN fan club page posting edits, reaction moments, and daily stream clips.",
     },
   },
   {

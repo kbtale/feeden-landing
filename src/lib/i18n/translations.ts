@@ -163,7 +163,7 @@ export const translations: Record<Locale, Translations> = {
     meta: {
       title: "Feeden (FDN) | Streams en vivo en Kick",
       description:
-        "Landing oficial de Feeden (FDN). Streams en vivo en Kick: Just Chatting, reacciones, desafíos y videojuegos como Fortnite, Clash of Clans y GTA VI.",
+        "Sitio oficial de Feeden (FDN). Streams en Kick, videos en YouTube, Just Chatting, reacciones, desafíos y partidas de Fortnite, Clash of Clans y GTA VI.",
     },
     a11y: {
       skipToContent: "Ir al contenido principal",
@@ -176,7 +176,7 @@ export const translations: Record<Locale, Translations> = {
       officialSocials: "Redes oficiales de Feeden",
       streamDeskTabs: "Categorías de videos de YouTube de Feeden",
       communityFilterTabs: "Filtrar cuentas de la comunidad por plataforma",
-      splitModeSwitcher: "Elegir vista de stream en vivo o comunidad",
+      splitModeSwitcher: "Cambiar entre el stream en vivo y el Discord de la comunidad",
       morphModeSwitcher: "Alternar modo del modelo 3D entre Feeden y Yoda FDN",
       closeDialog: "Cerrar ventana",
       toastRegion: "Notificaciones",
@@ -184,8 +184,8 @@ export const translations: Record<Locale, Translations> = {
       canvas3dLabel: "Modelo 3D interactivo de Feeden transformándose en el emblema Yoda FDN",
     },
     nav: {
-      live: "En vivo",
-      stream: "El stream",
+      live: "Videos",
+      stream: "En vivo",
       community: "Comunidad",
       socials: "Redes",
       watchKick: "Ver en Kick",
@@ -196,24 +196,24 @@ export const translations: Record<Locale, Translations> = {
       checking: "Verificando",
       viewersSingular: "viewer",
       viewersPlural: "viewers",
-      unknownTitle: "Transmisión en Kick",
+      unknownTitle: "Stream en Kick",
     },
     hero: {
       headline: "Prendé el stream, sumate a la FDN.",
       standfirst:
-        "Just Chatting, reacciones, desafíos y videojuegos como Fortnite, Clash of Clans y GTA VI desde Argentina. Todo el vivo en Kick y las cuentas de la comunidad en un solo lugar.",
+        "Just Chatting, reacciones, desafíos y partidas de Fortnite, Clash of Clans y GTA VI desde Argentina. Todo lo de Feeden en Kick, YouTube y la comunidad.",
       primaryCta: "Ver en Kick",
       liveLinePrefix: "Ahora en Kick",
-      scrollHint: "Scrolleá para activar modo FDN",
+      scrollHint: "Ver los últimos videos",
       logoAlt: "Emblema oficial de Feeden FDN",
       copiedLink: "Link copiado",
       copiedDescription: "kick.com/feeden listo para compartir.",
     },
     morphStage: {
       eyebrow: "YOUTUBE · @FEEDEN_",
-      heading: "De Feeden a modo FDN.",
+      heading: "Lo último en YouTube.",
       subheading:
-        "No hay guión fijo: los mejores desafíos, reacciones y partidas del stream quedan subidos al canal de YouTube.",
+        "Retos largos, reacciones y las mejores partidas del stream, directo del canal oficial.",
       cardHeader: "ÚLTIMOS VIDEOS",
       modeStreamer: "Feeden",
       modeFdn: "Modo FDN",
@@ -223,7 +223,7 @@ export const translations: Record<Locale, Translations> = {
         gaming: "Gaming",
         reactions: "Chat",
       },
-      totalLabelLive: "AUDIENCIA EN KICK",
+      totalLabelLive: "EN VIVO EN KICK",
       totalLabelOffline: "CANAL DE YOUTUBE",
       offlineValue: "@Feeden_",
       lineItemsSuffix: "videos recientes",
@@ -231,90 +231,90 @@ export const translations: Record<Locale, Translations> = {
       copyLink: "Copiar Kick",
     },
     splitSlab: {
-      eyebrow: "EL STREAM",
-      headingLive: "Para ver el vivo sin vueltas.",
-      headingCommunity: "Para seguir en la FDN 24/7.",
+      eyebrow: "KICK Y DISCORD",
+      headingLive: "Qué pasa cuando Feeden prende.",
+      headingCommunity: "La FDN sigue en Discord.",
       tabLive: "En vivo en Kick",
       tabCommunity: "Comunidad FDN",
       liveItems: [
         {
-          id: "player",
-          title: "Reproductor directo de Kick",
+          id: "chatting",
+          title: "Just Chatting y reacciones",
           points: [
-            "Señal oficial embebida en 16:9 desde player.kick.com/feeden",
-            "Detección automática de estado en vivo y viewers actuales",
-            "Acceso directo a kick.com/feeden si el navegador bloquea embeds",
+            "Charlas largas con el chat, anécdotas y humor sin filtro",
+            "Reacciones en vivo a videos virales, tráilers y los TikToks más raros que manda la gente",
+            "Ida y vuelta constante con la comunidad durante todo el vivo",
           ],
         },
         {
-          id: "rotation",
-          title: "Reacciones, desafíos y gaming",
+          id: "gaming",
+          title: "Fortnite, Clash of Clans y GTA VI",
           points: [
-            "Just Chatting largo, TikToks del chat y reacciones en tiempo real",
-            "Partidas de Fortnite, Clash of Clans y GTA VI en directo",
-            "Retos de varios días y dinámicas armadas con la comunidad",
+            "Partidas de Fortnite y Clash of Clans jugando con el chat",
+            "GTA VI en vivo explorando todo junto a la FDN",
+            "Salas privadas y desafíos en directo con la comunidad",
           ],
         },
         {
-          id: "alerts",
-          title: "Enterate ni bien prende",
+          id: "challenges",
+          title: "Desafíos y retos del canal",
           points: [
-            "Avisos instantáneos en el Discord oficial de la FDN",
-            "Historias y día a día en @fedenrios",
-            "Resúmenes y videos completos en YouTube @Feeden_",
+            "Retos de varios días como el de la PS5 y el GTA VI en 80 días",
+            "Apuestas y dinámicas que define el chat en el momento",
+            "Los mejores momentos después suben en videos, shorts y clips",
           ],
         },
       ],
       communityItems: [
         {
           id: "discord",
-          title: "Discord oficial de la FDN",
+          title: "El Discord de la FDN",
           points: [
-            "Alertas automáticas cada vez que Feeden prende en Kick",
-            "Canales de gaming, reacciones, memes y salas de voz",
-            "Organización de retos y partidas privadas con la comunidad",
+            "Te enterás al toque cada vez que Feeden prende en Kick",
+            "Salas de voz, memes, gaming y charla todo el día",
+            "Proponé ideas de retos y mandá videos para reaccionar en vivo",
           ],
         },
         {
           id: "fanpages",
-          title: "Fanpages y cuentas de clips",
+          title: "Clips, shorts y fanpages",
           points: [
-            "Recortes diarios en Instagram y TikTok hechos por la comunidad",
-            "Archivo de reacciones, retos y momentos históricos del stream",
-            "Espacio abierto para sumar nuevas cuentas fan verificadas",
+            "Clips y shorts diarios en Instagram y TikTok armados por la gente",
+            "Los mejores momentos del chat guardados para volver a verlos",
+            "Si tenés una cuenta fan de Feeden, podés sumarla en el directorio",
           ],
         },
         {
           id: "vibe",
-          title: "Códigos del chat",
+          title: "Reglas simples del chat",
           points: [
-            "Buena onda siempre, cero spam ni links sospechosos",
-            "Mandá tus TikToks, ideas de retos y clips para reaccionar en vivo",
-            "Los mejores momentos van directo al directorio de clips",
+            "Buena onda siempre, cero spam ni links raros",
+            "Traé tus mejores TikToks, memes e ideas para el stream",
+            "Respeto en el chat para pasarla bien en cada vivo",
           ],
         },
       ],
-      communityCardEyebrow: "SERVIDOR OFICIAL",
-      communityCardTitle: "Sumate al Discord de la FDN.",
+      communityCardEyebrow: "DISCORD OFICIAL",
+      communityCardTitle: "Pasate por el Discord de la FDN.",
       communityCardBody:
-        "Cuando se apaga el vivo la charla sigue en el servidor: avisos de stream, ideas de desafíos, partidas con el chat y envío directo de clips.",
+        "Avisos apenas prende Feeden, memes, partidas con el chat y canales para mandar tus videos, shorts y clips.",
       communityCardCta: "Entrar al Discord",
       communityCardMeta: "discord.gg/jrHe634FU · Abierto a toda la comunidad",
     },
     stage: {
-      playerTitle: "Reproductor en vivo de Feeden en Kick",
-      skeletonLabel: "Cargando reproductor de Kick…",
-      fallbackTitle: "Abrir el stream directo en Kick",
+      playerTitle: "Stream en vivo de Feeden en Kick",
+      skeletonLabel: "Cargando Kick…",
+      fallbackTitle: "Ver el vivo directo en Kick",
       fallbackBody:
-        "Si tu navegador bloquea reproductores embebidos, abrí el canal oficial directamente en Kick.",
+        "Si tu navegador bloquea el reproductor acá, abrí el canal directamente en Kick.",
       fallbackCta: "Abrir kick.com/feeden",
       loadPlayerCta: "Reintentar",
       openKick: "Abrir en Kick",
-      copyChannel: "Copiar enlace",
+      copyChannel: "Copiar link",
     },
     pillars: {
       eyebrow: "QUÉ PASA EN EL VIVO",
-      heading: "Todo en una misma transmisión.",
+      heading: "Todo en un mismo stream.",
       items: [
         {
           id: "gaming",
@@ -327,7 +327,7 @@ export const translations: Record<Locale, Translations> = {
           id: "reactions",
           title: "Reacciones y virales",
           description:
-            "Tráilers, TikToks bizarros que manda el chat y videos virales reaccionados sin filtro en cada transmisión.",
+            "Tráilers, TikToks bizarros que manda el chat y videos virales reaccionados sin filtro en vivo.",
           cta: "Ver en YouTube",
         },
         {
@@ -335,20 +335,20 @@ export const translations: Record<Locale, Translations> = {
           title: "Just Chatting y humor",
           description:
             "Charlas largas, anécdotas y el ida y vuelta diario con la gente que banca el stream desde el principio.",
-          cta: "Ir al reproductor",
+          cta: "Ir al vivo",
         },
         {
           id: "challenges",
           title: "Desafíos y retos",
           description:
-            "Retos de larga duración como los 80 días para conseguir la PS5 y el GTA VI, apuestas en vivo y dinámicas con el chat.",
+            "Retos de larga duración como los 80 días por la PS5 y el GTA VI, apuestas en vivo y dinámicas con el chat.",
           cta: "Ver en TikTok",
         },
         {
           id: "community-clips",
           title: "Comunidad 24/7",
           description:
-            "Discord activo todo el día y fanpages creadas por la gente que archivan los mejores recortes de cada vivo.",
+            "Discord activo todo el día y fanpages que suben los mejores clips y shorts de cada stream.",
           cta: "Explorar comunidad",
         },
       ],
@@ -357,7 +357,7 @@ export const translations: Record<Locale, Translations> = {
       eyebrow: "COMUNIDAD FDN",
       heading: "Fanpages y cuentas de clips.",
       description:
-        "El ecosistema que arma la comunidad alrededor de cada stream en Instagram, TikTok y Discord.",
+        "Las cuentas de Instagram, TikTok y Discord que arma la gente alrededor de cada vivo.",
       submitCta: "Sumar tu cuenta",
       badgeOfficial: "Oficial",
       badgeFan: "Fanpage",
@@ -369,12 +369,12 @@ export const translations: Record<Locale, Translations> = {
         discord: "Discord",
       },
       emptyTitle: "Todavía no hay cuentas en esta categoría",
-      emptyBody: "¿Manejás una cuenta fan de Feeden acá? Mandanos el link y la sumamos.",
+      emptyBody: "¿Manejás una cuenta de clips o shorts de Feeden? Mandanos el link y la sumamos.",
       emptyCta: "Enviar mi cuenta",
       dialog: {
         title: "Sumar cuenta de la comunidad",
         description:
-          "Si manejás una fanpage o canal de clips de Feeden, copiá esta plantilla y enviala por Discord o X para sumarla al directorio.",
+          "Si manejás una fanpage o cuenta de clips y shorts de Feeden, copiá esta plantilla y enviala por Discord o X para sumarla acá.",
         stepsTitle: "CÓMO PARTICIPAR",
         steps: [
           "Copiá la plantilla con el nombre de tu cuenta, plataforma y link directo.",
@@ -395,7 +395,7 @@ export const translations: Record<Locale, Translations> = {
       eyebrow: "REDES OFICIALES",
       heading: "Dónde encontrar a Feeden.",
       lead:
-        "Todas las cuentas verificadas de Feeden en un solo lugar para no perderte ningún vivo, video o aviso.",
+        "Todas las cuentas oficiales de Feeden en un solo lugar para no perderte ningún vivo, video ni short.",
       cta: "Entrar al Discord",
     },
     closing: {
@@ -404,7 +404,7 @@ export const translations: Record<Locale, Translations> = {
       emblemAlt: "Emblema oficial FDN",
     },
     footer: {
-      rights: "Feeden (FDN). Comunidad oficial de streams en Kick.",
+      rights: "Feeden (FDN). Comunidad oficial en Kick.",
       builtBy: "Hecho por kbtale",
     },
   },
@@ -412,7 +412,7 @@ export const translations: Record<Locale, Translations> = {
     meta: {
       title: "Feeden (FDN) | Live Streams on Kick",
       description:
-        "Official landing page for Feeden (FDN). Live Kick streams covering Just Chatting, reactions, challenges, and games like Fortnite, Clash of Clans, and GTA VI.",
+        "Official site for Feeden (FDN). Kick livestreams, YouTube uploads, Just Chatting, reactions, challenges, and Fortnite, Clash of Clans, and GTA VI.",
     },
     a11y: {
       skipToContent: "Skip to main content",
@@ -425,7 +425,7 @@ export const translations: Record<Locale, Translations> = {
       officialSocials: "Feeden official social links",
       streamDeskTabs: "Feeden YouTube video categories",
       communityFilterTabs: "Filter community accounts by platform",
-      splitModeSwitcher: "Switch between live stream player and community view",
+      splitModeSwitcher: "Switch between live stream and community Discord",
       morphModeSwitcher: "Toggle 3D model between Feeden streamer and FDN Yoda mode",
       closeDialog: "Close dialog",
       toastRegion: "Notifications",
@@ -433,8 +433,8 @@ export const translations: Record<Locale, Translations> = {
       canvas3dLabel: "Interactive 3D Feeden sculpture morphing into the FDN Yoda mascot",
     },
     nav: {
-      live: "Live",
-      stream: "The stream",
+      live: "Videos",
+      stream: "Live",
       community: "Community",
       socials: "Socials",
       watchKick: "Watch on Kick",
@@ -445,24 +445,24 @@ export const translations: Record<Locale, Translations> = {
       checking: "Checking",
       viewersSingular: "viewer",
       viewersPlural: "viewers",
-      unknownTitle: "Kick Broadcast",
+      unknownTitle: "Kick Stream",
     },
     hero: {
       headline: "Tune in live, join the FDN.",
       standfirst:
-        "Unfiltered Just Chatting, live reactions, real-world challenges, and games like Fortnite, Clash of Clans, and GTA VI from Argentina. Everything live on Kick plus the community hub in one place.",
+        "Just Chatting, live reactions, challenges, and Fortnite, Clash of Clans, and GTA VI from Argentina. Everything Feeden across Kick, YouTube, and the community.",
       primaryCta: "Watch on Kick",
       liveLinePrefix: "Live now on Kick",
-      scrollHint: "Scroll to morph into FDN mode",
+      scrollHint: "See latest uploads",
       logoAlt: "Feeden FDN official emblem",
       copiedLink: "Link copied",
       copiedDescription: "kick.com/feeden is ready to share.",
     },
     morphStage: {
       eyebrow: "YOUTUBE · @FEEDEN_",
-      heading: "From Feeden to FDN mode.",
+      heading: "Latest on YouTube.",
       subheading:
-        "No fixed script: the best challenges, live reactions, and gaming moments go straight to Feeden's YouTube channel.",
+        "Big challenges, live reactions, and the best moments from stream, straight from the official channel.",
       cardHeader: "LATEST VIDEOS",
       modeStreamer: "Feeden",
       modeFdn: "FDN Mode",
@@ -480,82 +480,82 @@ export const translations: Record<Locale, Translations> = {
       copyLink: "Copy Kick",
     },
     splitSlab: {
-      eyebrow: "THE STREAM",
-      headingLive: "Built to watch live right away.",
-      headingCommunity: "Built for the FDN 24/7.",
+      eyebrow: "KICK & DISCORD",
+      headingLive: "What happens when Feeden goes live.",
+      headingCommunity: "The FDN hangs out on Discord.",
       tabLive: "Live on Kick",
       tabCommunity: "FDN Community",
       liveItems: [
         {
-          id: "player",
-          title: "Direct Kick broadcast player",
+          id: "chatting",
+          title: "Just Chatting & reactions",
           points: [
-            "Official 16:9 embed powered by player.kick.com/feeden",
-            "Live status and viewer count detection with silent fallback",
-            "One-click direct link to kick.com/feeden whenever needed",
+            "Unfiltered hangouts, stories, and daily banter with chat",
+            "Live reactions to viral videos, trailers, and the weirdest TikToks sent by viewers",
+            "Non-stop back-and-forth with the community all stream long",
           ],
         },
         {
-          id: "rotation",
-          title: "Reactions, challenges, and gaming",
+          id: "gaming",
+          title: "Fortnite, Clash of Clans & GTA VI",
           points: [
-            "Long unfiltered Just Chatting and chat-submitted TikTok reactions",
-            "Fortnite, Clash of Clans, and live GTA VI sessions",
-            "Multi-day challenges and live dares shaped by the chat",
+            "Fortnite matches and Clash of Clans sessions with chat",
+            "Live GTA VI gameplay exploring everything with the FDN",
+            "Custom lobbies and live challenges with subscribers",
           ],
         },
         {
-          id: "alerts",
-          title: "Never miss a broadcast",
+          id: "challenges",
+          title: "Challenges & stream dares",
           points: [
-            "Instant live pings inside the official FDN Discord server",
-            "Daily stories and updates on @fedenrios",
-            "Full edited uploads and recaps on YouTube @Feeden_",
+            "Multi-day challenges like the 80-day PS5 and GTA VI run",
+            "Live bets and twists decided by chat on the spot",
+            "Top stream highlights land in YouTube uploads, shorts, and clips",
           ],
         },
       ],
       communityItems: [
         {
           id: "discord",
-          title: "Official FDN Discord",
+          title: "The FDN Discord",
           points: [
-            "Automatic live notifications the moment Feeden goes on air",
-            "Dedicated gaming, reaction, meme, and voice channels",
-            "Community challenges and custom lobbies with chat",
+            "Get notified right away the second Feeden goes live on Kick",
+            "Voice rooms, memes, gaming squads, and 24/7 chat",
+            "Pitch challenge ideas and drop videos for live reactions",
           ],
         },
         {
           id: "fanpages",
-          title: "Fanpages & clip archives",
+          title: "Clips, shorts & fanpages",
           points: [
-            "Daily Instagram and TikTok cuts edited by the community",
-            "Archive of reactions, challenges, and classic FDN moments",
-            "Open directory for verified community clip pages",
+            "Daily clips and shorts on Instagram and TikTok made by fans",
+            "All the best chat moments saved so you never miss them",
+            "Run a Feeden clip or shorts page? Submit it below to get listed",
           ],
         },
         {
           id: "vibe",
-          title: "Chat basics",
+          title: "Simple chat rules",
           points: [
-            "Good vibes only, zero spam or shady links",
-            "Drop TikToks, challenge ideas, and clips for live reactions",
-            "Top moments head straight into the fan clip pages",
+            "Good vibes only, no spam or shady links",
+            "Bring your best TikToks, memes, and ideas for stream",
+            "Keep chat respectful so every broadcast stays fun",
           ],
         },
       ],
-      communityCardEyebrow: "OFFICIAL SERVER",
-      communityCardTitle: "Join the FDN Discord.",
+      communityCardEyebrow: "OFFICIAL DISCORD",
+      communityCardTitle: "Drop into the FDN Discord.",
       communityCardBody:
-        "When the stream wraps, chat keeps going inside the server: live alerts, challenge ideas, custom lobbies, and clip submissions.",
+        "Instant live pings when Feeden starts streaming, memes, games with chat, and channels to share videos, shorts, and clips.",
       communityCardCta: "Join Discord",
       communityCardMeta: "discord.gg/jrHe634FU · Open to the whole community",
     },
     stage: {
-      playerTitle: "Feeden live stream player on Kick",
-      skeletonLabel: "Loading Kick player…",
+      playerTitle: "Feeden live stream on Kick",
+      skeletonLabel: "Loading Kick…",
       fallbackTitle: "Watch directly on Kick",
       fallbackBody:
-        "If your browser blocks embedded players, open the official channel straight on Kick.",
+        "If your browser blocks the player here, open the channel straight on Kick.",
       fallbackCta: "Open kick.com/feeden",
       loadPlayerCta: "Retry",
       openKick: "Open on Kick",
@@ -563,7 +563,7 @@ export const translations: Record<Locale, Translations> = {
     },
     pillars: {
       eyebrow: "WHAT HAPPENS LIVE",
-      heading: "Everything inside one broadcast.",
+      heading: "Everything inside one stream.",
       items: [
         {
           id: "gaming",
@@ -576,7 +576,7 @@ export const translations: Record<Locale, Translations> = {
           id: "reactions",
           title: "Reactions & viral clips",
           description:
-            "Trailers, weird TikToks submitted by chat, and unfiltered live reactions every broadcast.",
+            "Trailers, weird TikToks sent by chat, and unfiltered live reactions every stream.",
           cta: "Watch on YouTube",
         },
         {
@@ -584,7 +584,7 @@ export const translations: Record<Locale, Translations> = {
           title: "Just Chatting & banter",
           description:
             "Unscripted hangouts, stories, and daily back-and-forth with the regulars who built the FDN community.",
-          cta: "Go to player",
+          cta: "Go to live",
         },
         {
           id: "challenges",
@@ -597,7 +597,7 @@ export const translations: Record<Locale, Translations> = {
           id: "community-clips",
           title: "24/7 community clips",
           description:
-            "An always-on Discord plus fan-run clip pages archiving the best moments from every stream.",
+            "An always-on Discord plus fanpages posting the best clips and shorts from every stream.",
           cta: "Explore community",
         },
       ],
@@ -606,7 +606,7 @@ export const translations: Record<Locale, Translations> = {
       eyebrow: "FDN COMMUNITY",
       heading: "Fanpages & clip accounts.",
       description:
-        "The community ecosystem built around every stream across Instagram, TikTok, and Discord.",
+        "The Instagram, TikTok, and Discord pages built by fans around every stream.",
       submitCta: "Submit your page",
       badgeOfficial: "Official",
       badgeFan: "Fanpage",
@@ -618,12 +618,12 @@ export const translations: Record<Locale, Translations> = {
         discord: "Discord",
       },
       emptyTitle: "No accounts listed in this category yet",
-      emptyBody: "Run a Feeden clip or fan account here? Send your link and we will add it.",
+      emptyBody: "Run a Feeden clips or shorts page? Send your link and we will add it.",
       emptyCta: "Submit my page",
       dialog: {
         title: "Submit a community account",
         description:
-          "If you run an FDN fanpage or clip channel, copy this template and share it via Discord or X to get listed in the directory.",
+          "If you run an FDN fanpage or clips and shorts channel, copy this template and share it via Discord or X to get listed here.",
         stepsTitle: "HOW TO GET LISTED",
         steps: [
           "Copy the template with your account name, platform, and profile link.",
@@ -644,7 +644,7 @@ export const translations: Record<Locale, Translations> = {
       eyebrow: "OFFICIAL CHANNELS",
       heading: "Where to find Feeden.",
       lead:
-        "Every verified Feeden profile in one place so you never miss a stream, upload, or pre-show ping.",
+        "Every official Feeden profile in one place so you never miss a stream, upload, or short.",
       cta: "Join Discord",
     },
     closing: {
@@ -653,7 +653,7 @@ export const translations: Record<Locale, Translations> = {
       emblemAlt: "Official FDN emblem",
     },
     footer: {
-      rights: "Feeden (FDN). Official Kick streamer community.",
+      rights: "Feeden (FDN). Official Kick community.",
       builtBy: "Built by kbtale",
     },
   },
