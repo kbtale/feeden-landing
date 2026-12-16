@@ -28,6 +28,7 @@ export interface Translations {
     stream: string;
     community: string;
     socials: string;
+    awards: string;
     watchKick: string;
   };
   status: {
@@ -156,6 +157,54 @@ export interface Translations {
     rights: string;
     builtBy: string;
   };
+  awards: {
+    eyebrow: string;
+    loading: string;
+    loadError: string;
+    retry: string;
+    backHome: string;
+    totalVotersSingular: string;
+    totalVotersPlural: string;
+    hiddenResultsNote: string;
+    signInWithKick: string;
+    signedInAs: string;
+    logout: string;
+    votedProgress: string;
+    votingClosedTitle: string;
+    votingClosedBody: string;
+    authNeededHint: string;
+    authErrorPrefix: string;
+    authErrors: {
+      cancelled: string;
+      invalid_state: string;
+      config: string;
+      generic: string;
+    };
+    categoryNavLabel: string;
+    categoryVotesSingular: string;
+    categoryVotesPlural: string;
+    statusOpen: string;
+    statusVoted: string;
+    statusIpLocked: string;
+    statusClosed: string;
+    ipLockedNotice: string;
+    votedNotice: string;
+    selectCandidate: string;
+    selectedCandidate: string;
+    confirmVote: string;
+    submittingVote: string;
+    cancelSelection: string;
+    immutableWarning: string;
+    yourVoteBadge: string;
+    viewCandidateLink: string;
+    voteSuccessTitle: string;
+    voteSuccessBody: string;
+    voteErrorAccount: string;
+    voteErrorIp: string;
+    voteErrorGeneric: string;
+    emptyTitle: string;
+    emptyBody: string;
+  };
 }
 
 export const translations: Record<Locale, Translations> = {
@@ -188,6 +237,7 @@ export const translations: Record<Locale, Translations> = {
       stream: "En vivo",
       community: "Comunidad",
       socials: "Redes",
+      awards: "Premios",
       watchKick: "Ver en Kick",
     },
     status: {
@@ -407,6 +457,54 @@ export const translations: Record<Locale, Translations> = {
       rights: "Feeden (FDN). Comunidad oficial en Kick.",
       builtBy: "Hecho por kbtale",
     },
+    awards: {
+      eyebrow: "PREMIOS FDN",
+      loading: "Cargando ternas y candidatos…",
+      loadError: "No pudimos cargar la votación en este momento.",
+      retry: "Reintentar",
+      backHome: "Volver al inicio",
+      totalVotersSingular: "persona ya votó",
+      totalVotersPlural: "personas ya votaron",
+      hiddenResultsNote: "Los porcentajes y ganadores quedan ocultos hasta la entrega en vivo con Feeden.",
+      signInWithKick: "Iniciar sesión con Kick",
+      signedInAs: "Conectado como",
+      logout: "Cerrar sesión",
+      votedProgress: "categorías votadas",
+      votingClosedTitle: "La votación está cerrada",
+      votingClosedBody: "Feeden cerró las urnas para esta edición. Seguí el vivo en Kick para conocer a los ganadores.",
+      authNeededHint: "Iniciá sesión con tu cuenta de Kick para votar. Un voto definitivo por categoría y por conexión.",
+      authErrorPrefix: "No pudimos completar el ingreso con Kick:",
+      authErrors: {
+        cancelled: "cancelaste la autorización en Kick.",
+        invalid_state: "la sesión de ingreso expiró. Intentá de nuevo.",
+        config: "falta completar las credenciales de Kick en el servidor.",
+        generic: "hubo un problema al validar tu cuenta. Probá otra vez.",
+      },
+      categoryNavLabel: "Categorías de los Premios FDN",
+      categoryVotesSingular: "voto en esta terna",
+      categoryVotesPlural: "votos en esta terna",
+      statusOpen: "Abierta",
+      statusVoted: "Tu voto registrado",
+      statusIpLocked: "Bloqueada en esta conexión",
+      statusClosed: "Cerrada",
+      ipLockedNotice: "Ya se registró un voto en esta categoría desde esta conexión (límite de un voto por IP por terna).",
+      votedNotice: "Voto confirmado y definitivo. No se puede modificar.",
+      selectCandidate: "Elegir",
+      selectedCandidate: "Seleccionado",
+      confirmVote: "Confirmar voto definitivo",
+      submittingVote: "Enviando voto…",
+      cancelSelection: "Cambiar antes de confirmar",
+      immutableWarning: "Una vez confirmado, el voto es definitivo y no se puede cambiar.",
+      yourVoteBadge: "Tu voto",
+      viewCandidateLink: "Ver referencia",
+      voteSuccessTitle: "Voto registrado",
+      voteSuccessBody: "Tu voto quedó guardado para la terna.",
+      voteErrorAccount: "Tu cuenta de Kick ya votó en esta categoría.",
+      voteErrorIp: "Ya existe un voto en esta categoría desde esta IP.",
+      voteErrorGeneric: "No se pudo guardar tu voto. Intentá de nuevo.",
+      emptyTitle: "Todavía no hay categorías activas",
+      emptyBody: "Cuando Feeden cargue las ternas en la planilla, van a aparecer acá al toque.",
+    },
   },
   en: {
     meta: {
@@ -437,6 +535,7 @@ export const translations: Record<Locale, Translations> = {
       stream: "Live",
       community: "Community",
       socials: "Socials",
+      awards: "Awards",
       watchKick: "Watch on Kick",
     },
     status: {
@@ -655,6 +754,54 @@ export const translations: Record<Locale, Translations> = {
     footer: {
       rights: "Feeden (FDN). Official Kick community.",
       builtBy: "Built by kbtale",
+    },
+    awards: {
+      eyebrow: "FDN AWARDS",
+      loading: "Loading categories and nominees…",
+      loadError: "Could not load the awards ballot right now.",
+      retry: "Retry",
+      backHome: "Back to home",
+      totalVotersSingular: "person has voted",
+      totalVotersPlural: "people already voted",
+      hiddenResultsNote: "Candidate vote counts and percentages stay hidden until Feeden reveals winners live on stream.",
+      signInWithKick: "Sign in with Kick",
+      signedInAs: "Signed in as",
+      logout: "Log out",
+      votedProgress: "categories voted",
+      votingClosedTitle: "Voting is currently closed",
+      votingClosedBody: "Polls for this edition are closed. Tune in live on Kick for the winners reveal.",
+      authNeededHint: "Sign in with your Kick account to cast one final vote per category and per network IP.",
+      authErrorPrefix: "Kick sign-in did not complete:",
+      authErrors: {
+        cancelled: "authorization on Kick was cancelled.",
+        invalid_state: "the login session expired. Please try again.",
+        config: "Kick OAuth credentials are not configured yet on the server.",
+        generic: "there was a problem verifying your Kick account. Please try again.",
+      },
+      categoryNavLabel: "FDN Awards categories",
+      categoryVotesSingular: "vote in this category",
+      categoryVotesPlural: "votes in this category",
+      statusOpen: "Open",
+      statusVoted: "Vote recorded",
+      statusIpLocked: "Locked on this connection",
+      statusClosed: "Closed",
+      ipLockedNotice: "A vote has already been cast in this category from this IP address (limit 1 per IP per category).",
+      votedNotice: "Final vote recorded. Votes cannot be changed.",
+      selectCandidate: "Select",
+      selectedCandidate: "Selected",
+      confirmVote: "Confirm final vote",
+      submittingVote: "Submitting vote…",
+      cancelSelection: "Change before confirming",
+      immutableWarning: "Once confirmed, your vote is final and cannot be changed.",
+      yourVoteBadge: "Your vote",
+      viewCandidateLink: "Open link",
+      voteSuccessTitle: "Vote recorded",
+      voteSuccessBody: "Your final vote has been saved.",
+      voteErrorAccount: "Your Kick account has already voted in this category.",
+      voteErrorIp: "A vote from this IP address was already recorded for this category.",
+      voteErrorGeneric: "Could not save your vote. Please try again.",
+      emptyTitle: "No active categories yet",
+      emptyBody: "Once Feeden publishes categories in the sheet, they will appear here automatically.",
     },
   },
 };

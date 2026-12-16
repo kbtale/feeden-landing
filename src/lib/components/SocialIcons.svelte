@@ -16,7 +16,8 @@
     | "tv"
     | "message"
     | "trophy"
-    | "users";
+    | "users"
+    | "lock";
 
   interface Props {
     name: IconName;
@@ -262,5 +263,20 @@
     <path d="M3.5 19v-1.5A4.5 4.5 0 0 1 8 13h2a4.5 4.5 0 0 1 4.5 4.5V19" />
     <circle cx="16.5" cy="9.5" r="2.2" />
     <path d="M16.5 14h1A3.5 3.5 0 0 1 21 17.5V19" />
+  </svg>
+{:else if name === "lock"}
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="square"
+    aria-hidden="true"
+    class={className}
+  >
+    <rect x="4" y="11" width="16" height="9" />
+    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
   </svg>
 {/if}

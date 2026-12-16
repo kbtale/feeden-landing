@@ -3,6 +3,10 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/awards", "destination": "/index.html" },
+    { "source": "/awards/(.*)", "destination": "/index.html" }
+  ],
   "redirects": [
     {
       "source": "/:path*",

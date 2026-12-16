@@ -7,6 +7,7 @@
     ToastRegion,
     ToastTitle,
   } from "@ui-sdk/svelte/toast";
+  import AwardsPage from "./lib/components/AwardsPage.svelte";
   import ClosingCta from "./lib/components/ClosingCta.svelte";
   import CommunityHub from "./lib/components/CommunityHub.svelte";
   import Footer from "./lib/components/Footer.svelte";
@@ -28,10 +29,50 @@
 
   let status = $state<KickStreamStatus>(createUnknownStatus());
   let checking = $state(true);
+  let pathname = $state(
+    typeof window !== "undefined" ? window.location.pathname : "/",
+  );
+
+  const isAwardsRoute = $derived(
+    pathname === "/awards" || pathname.startsWith("/awards/"),
+  );
 
   onDestroy(() => {
     toaster.dismiss();
   });
+
+  $effect(() => {
+    if (typeof window === "undefined") {
+      return;
+    }
+    const onPopState = () => {
+      pathname = window.location.pathname;
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => {
+      window.removeEventListener("popstate", onPopState);
+    };
+  });
+
+  function navigate(targetPath: string) {
+    if (typeof window === "undefined") {
+      return;
+    }
+    const hashIndex = targetPath.indexOf("#");
+    const nextPath = hashIndex >= 0 ? targetPath.slice(0, hashIndex) || "/" : targetPath;
+    const hash = hashIndex >= 0 ? targetPath.slice(hashIndex + 1) : "";
+
+    window.history.pushState({}, "", targetPath);
+    pathname = nextPath;
+
+    if (hash) {
+      requestAnimationFrame(() => {
+        document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }
 
   $effect(() => {
     let active = true;
@@ -76,20 +117,38 @@
   function handleCopyTemplate(template: string) {
     void copyText(template, i18n.t.community.dialog.copiedTemplate);
   }
+
+  function handleVoteSuccess(categoryTitle: string) {
+    toaster.success(i18n.t.awards.voteSuccessTitle, {
+      description: `${i18n.t.awards.voteSuccessBody} (${categoryTitle})`,
+    });
+  }
+
+  function handleVoteError(message: string) {
+    toaster.error(message);
+  }
 </script>
 
 <a class="skip-link" href="#contenido-principal">{i18n.t.a11y.skipToContent}</a>
 
-<Navbar {status} {checking} />
+<Navbar {status} {checking} currentPath={pathname} onNavigate={navigate} />
 
 <div class="fdn-sheet fdn-rails">
   <main id="contenido-principal">
-    <HeroAndMorphStage {status} />
-    <LiveAndVibeSlab onCopyChannel={handleCopyChannel} />
-    <StreamPillars />
-    <CommunityHub onCopyTemplate={handleCopyTemplate} />
-    <OfficialSocialsSlab />
-    <ClosingCta />
+    {#if isAwardsRoute}
+      <AwardsPage
+        onNavigateHome={() => navigate("/")}
+        onVoteSuccess={handleVoteSuccess}
+        onVoteError={handleVoteError}
+      />
+    {:else}
+      <HeroAndMorphStage {status} />
+      <LiveAndVibeSlab onCopyChannel={handleCopyChannel} />
+      <StreamPillars />
+      <CommunityHub onCopyTemplate={handleCopyTemplate} />
+      <OfficialSocialsSlab />
+      <ClosingCta />
+    {/if}
   </main>
 </div>
 

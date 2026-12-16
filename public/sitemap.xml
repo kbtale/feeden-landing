@@ -5,7 +5,7 @@
 >
   <url>
     <loc>https://fdn.labestiaenlacueva.com/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="es-AR" href="https://fdn.labestiaenlacueva.com/" />
@@ -14,8 +14,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fdn.labestiaenlacueva.com/" />
   </url>
   <url>
+    <loc>https://fdn.labestiaenlacueva.com/awards</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-AR" href="https://fdn.labestiaenlacueva.com/awards" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://fdn.labestiaenlacueva.com/awards" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fdn.labestiaenlacueva.com/awards" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fdn.labestiaenlacueva.com/awards" />
+  </url>
+  <url>
     <loc>https://fdn.labestiaenlacueva.com/llms.txt</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

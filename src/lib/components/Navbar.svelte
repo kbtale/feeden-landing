@@ -17,14 +17,20 @@
   interface Props {
     status?: KickStreamStatus;
     checking?: boolean;
+    currentPath?: string;
+    onNavigate?: (path: string) => void;
   }
 
-  let {}: Props = $props();
+  let { currentPath = "/", onNavigate }: Props = $props();
   const i18n = getI18n();
 
   let isAtTop = $state(true);
   let drawerOpen = $state(false);
   let activeSection = $state<string>("");
+
+  const isAwardsPage = $derived(
+    currentPath === "/awards" || currentPath.startsWith("/awards/"),
+  );
 
   const sectionIds = ["en-vivo", "stream", "comunidad", "redes"] as const;
 
@@ -35,6 +41,10 @@
 
     const updateScroll = () => {
       isAtTop = window.scrollY <= 24;
+      if (isAwardsPage) {
+        activeSection = "awards";
+        return;
+      }
       let current = "";
       for (const id of sectionIds) {
         const el = document.getElementById(id);
@@ -57,14 +67,52 @@
   });
 
   const navLinks = $derived([
-    { id: "en-vivo", href: "#en-vivo", label: i18n.t.nav.live },
-    { id: "stream", href: "#stream", label: i18n.t.nav.stream },
-    { id: "comunidad", href: "#comunidad", label: i18n.t.nav.community },
-    { id: "redes", href: "#redes", label: i18n.t.nav.socials },
+    {
+      id: "en-vivo",
+      href: isAwardsPage ? "/#en-vivo" : "#en-vivo",
+      label: i18n.t.nav.live,
+      isRoute: false,
+    },
+    {
+      id: "stream",
+      href: isAwardsPage ? "/#stream" : "#stream",
+      label: i18n.t.nav.stream,
+      isRoute: false,
+    },
+    {
+      id: "comunidad",
+      href: isAwardsPage ? "/#comunidad" : "#comunidad",
+      label: i18n.t.nav.community,
+      isRoute: false,
+    },
+    {
+      id: "redes",
+      href: isAwardsPage ? "/#redes" : "#redes",
+      label: i18n.t.nav.socials,
+      isRoute: false,
+    },
+    {
+      id: "awards",
+      href: "/awards",
+      label: i18n.t.nav.awards,
+      isRoute: true,
+    },
   ]);
 
-  function handleNavClick() {
+  function handleNavClick(event: MouseEvent, href: string) {
     drawerOpen = false;
+    if (!onNavigate || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    if (href === "/awards" || href === "/") {
+      event.preventDefault();
+      onNavigate(href);
+      return;
+    }
+    if (isAwardsPage && href.startsWith("/#")) {
+      event.preventDefault();
+      onNavigate(href);
+    }
   }
 </script>
 
@@ -74,7 +122,8 @@
 >
   <div class="fdn-container flex h-full items-center justify-between gap-4">
     <a
-      href="#inicio"
+      href={isAwardsPage ? "/" : "#inicio"}
+      onclick={(event) => handleNavClick(event, isAwardsPage ? "/" : "#inicio")}
       aria-label={i18n.t.a11y.brandHome}
       class="inline-flex min-h-11 shrink-0 items-center gap-2.5 text-off-white no-underline"
     >
@@ -98,11 +147,13 @@
       class="hidden items-center gap-7 bar:flex wide:gap-9"
     >
       <ul class="flex items-center gap-6 wide:gap-8">
-        {#each navLinks as link (link.href)}
+        {#each navLinks as link (link.id)}
           <li>
             <a
               href={link.href}
-              class="fdn-nav-link inline-flex min-h-9 items-center font-mono text-[14px] leading-none no-underline transition-colors duration-150 {activeSection === link.id
+              onclick={(event) => handleNavClick(event, link.href)}
+              aria-current={link.isRoute && isAwardsPage ? "page" : undefined}
+              class="fdn-nav-link inline-flex min-h-9 items-center font-mono text-[14px] leading-none no-underline transition-colors duration-150 {activeSection === link.id || (link.isRoute && isAwardsPage)
                 ? 'text-fdn-lime'
                 : 'text-warm-stone'}"
             >
@@ -165,12 +216,15 @@
 
           <nav aria-label={i18n.t.a11y.mainNav} class="mt-2">
             <ul class="divide-y divide-off-white/12 border-b border-off-white/12">
-              {#each navLinks as link (link.href)}
+              {#each navLinks as link (link.id)}
                 <li>
                   <a
                     href={link.href}
-                    onclick={handleNavClick}
-                    class="flex min-h-[58px] items-center font-mono text-[18px] text-off-white no-underline"
+                    onclick={(event) => handleNavClick(event, link.href)}
+                    aria-current={link.isRoute && isAwardsPage ? "page" : undefined}
+                    class="flex min-h-[58px] items-center font-mono text-[18px] no-underline {link.isRoute && isAwardsPage
+                      ? 'text-fdn-lime'
+                      : 'text-off-white'}"
                   >
                     {link.label}
                   </a>

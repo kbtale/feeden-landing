@@ -11,7 +11,7 @@ export default mergeConfig(
       environment: "jsdom",
       setupFiles: ["./src/test/setup.ts"],
       css: false,
-      include: ["src/**/*.test.ts"],
+      include: ["src/**/*.test.ts", "api/**/*.test.ts"],
     },
   }),
 );
