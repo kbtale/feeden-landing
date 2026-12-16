@@ -1,6 +1,6 @@
-import { timingSafeEqual } from "../_lib/crypto";
-import { getAdminResults, getAwardsSql } from "../_lib/db";
-import { getEnv } from "../_lib/env";
+import { timingSafeEqual } from "../_lib/crypto.js";
+import { getAdminResults, getAwardsSql } from "../_lib/db.js";
+import { getEnv } from "../_lib/env.js";
 
 export async function GET(request: Request): Promise<Response> {
   const adminKey = getEnv("AWARDS_ADMIN_KEY");

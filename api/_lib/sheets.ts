@@ -1,4 +1,4 @@
-import { getEnv } from "./env";
+import { getEnv } from "./env.js";
 
 export const DEFAULT_AWARDS_SHEET_ID = "1HtlMdlVs1swLy4wMyYgGizTepml07XNfvIbBIIny2Fg";
 const SHEET_CACHE_TTL_MS = 30_000;

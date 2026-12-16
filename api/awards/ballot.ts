@@ -1,7 +1,7 @@
-import { getAwardsSql, getPublicVoteSummary } from "../_lib/db";
-import { computeIpHmac } from "../_lib/ip";
-import { getAuthSecrets, readKickSession } from "../_lib/session";
-import { loadAwardsBallot } from "../_lib/sheets";
+import { getAwardsSql, getPublicVoteSummary } from "../_lib/db.js";
+import { computeIpHmac } from "../_lib/ip.js";
+import { getAuthSecrets, readKickSession } from "../_lib/session.js";
+import { loadAwardsBallot } from "../_lib/sheets.js";
 
 export async function GET(request: Request): Promise<Response> {
   const [{ config, source }, user] = await Promise.all([

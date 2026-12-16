@@ -1,8 +1,8 @@
-import { CHANNEL_SLUG } from "../src/lib/data/feeden";
+import { CHANNEL_SLUG } from "../src/lib/data/feeden.js";
 import {
   createUnknownStatus,
   parseKickChannelPayload,
-} from "../src/lib/utils/kickStatus";
+} from "../src/lib/utils/kickStatus.js";
 
 const UPSTREAM_TIMEOUT_MS = 4500;
 

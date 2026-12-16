@@ -1,5 +1,5 @@
 import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
-import { getEnv } from "./env";
+import { getEnv } from "./env.js";
 
 export type AwardsSql = NeonQueryFunction<false, false>;
 

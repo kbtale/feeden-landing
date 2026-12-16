@@ -1,7 +1,7 @@
-import { castImmutableVote, getAwardsSql, getPublicVoteSummary } from "../_lib/db";
-import { computeIpHmac } from "../_lib/ip";
-import { getAuthSecrets, readKickSession } from "../_lib/session";
-import { loadAwardsBallot } from "../_lib/sheets";
+import { castImmutableVote, getAwardsSql, getPublicVoteSummary } from "../_lib/db.js";
+import { computeIpHmac } from "../_lib/ip.js";
+import { getAuthSecrets, readKickSession } from "../_lib/session.js";
+import { loadAwardsBallot } from "../_lib/sheets.js";
 
 export async function POST(request: Request): Promise<Response> {
   const user = await readKickSession(request);

@@ -1,4 +1,4 @@
-import { CHANNEL_SLUG } from "../data/feeden";
+import { CHANNEL_SLUG } from "../data/feeden.js";
 import type { Locale } from "../i18n/translations";
 
 export type StreamState = "live" | "offline" | "unknown";

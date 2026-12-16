@@ -4,8 +4,8 @@ import {
   parseCookies,
   signPayload,
   verifySignedPayload,
-} from "./crypto";
-import { getEnv } from "./env";
+} from "./crypto.js";
+import { getEnv } from "./env.js";
 
 export const SESSION_COOKIE_NAME = "fdn_kick_session";
 export const PKCE_COOKIE_NAME = "fdn_kick_pkce";

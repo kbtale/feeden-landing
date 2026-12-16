@@ -1,4 +1,4 @@
-import { clearSessionCookie } from "../../_lib/session";
+import { clearSessionCookie } from "../../_lib/session.js";
 
 export async function POST(request: Request): Promise<Response> {
   const headers = new Headers();

@@ -1,4 +1,4 @@
-import { hmacSha256Base64Url } from "./crypto";
+import { hmacSha256Base64Url } from "./crypto.js";
 
 export function extractClientIp(request: Request): string {
   const vercelIp = request.headers.get("x-vercel-forwarded-for");

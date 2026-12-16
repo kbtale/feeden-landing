@@ -1,4 +1,4 @@
-import { timingSafeEqual } from "../../_lib/crypto";
+import { timingSafeEqual } from "../../_lib/crypto.js";
 import {
   clearPkceCookie,
   createSessionCookie,
@@ -6,7 +6,7 @@ import {
   getKickRedirectUri,
   readPkceCookie,
   type KickSessionUser,
-} from "../../_lib/session";
+} from "../../_lib/session.js";
 
 function redirectWithAuthError(request: Request, reason: string): Response {
   const target = new URL("/awards", request.url);

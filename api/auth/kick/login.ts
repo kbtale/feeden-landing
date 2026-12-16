@@ -1,5 +1,5 @@
-import { randomToken, sha256Base64Url } from "../../_lib/crypto";
-import { createPkceCookie, getAuthSecrets, getKickRedirectUri } from "../../_lib/session";
+import { randomToken, sha256Base64Url } from "../../_lib/crypto.js";
+import { createPkceCookie, getAuthSecrets, getKickRedirectUri } from "../../_lib/session.js";
 
 export async function GET(request: Request): Promise<Response> {
   const { clientId, sessionSecret } = getAuthSecrets();
